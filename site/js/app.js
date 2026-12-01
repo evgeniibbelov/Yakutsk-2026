@@ -1,0 +1,96 @@
+(function(){
+const T=window.TRIP, stage=document.getElementById('stage');
+const P=id=>'photos/'+String(id).padStart(3,'0')+'.webp';
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const slides=[]; // {html, cls, bg}
+slides.push({cls:'cover',bg:P(T.cover),html:`<div class="center"><h1>${esc(T.title)}</h1><div class="sub">${esc(T.subtitle)}</div></div>`});
+const box=(t,ph)=>`<aside class="infobox${t?'':' empty'}">${t?t.split(/\n/).map(l=>l.trim()?`<p>${esc(l).replace(/^([^.]{3,45}\(\d{4}\)\.)/,'<b>$1</b>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`:'<hr>').join(''):`<p>${ph}</p>`}</aside>`;
+T.days.forEach(d=>{
+  const col=d.collage||d.photos.slice(0,3).map(p=>p.id), n=d.collage?col.length:0;
+  slides.push({cls:'day',ids:d.collage||[],
+    html:`<header class="dayhead"><span class="label">${esc(d.label)}</span><h2>${esc(d.title)}</h2></header>
+    <div class="daybody"><div class="collage n${col.length}">${col.map(id=>`<div class="cell"><img src="${P(id)}" alt=""></div>`).join('')}</div>
+    <div class="textcol"><div class="daytext${d.text?'':' empty'}">${d.text?d.text.split(/\n+/).map(t=>`<p>${esc(t)}</p>`).join(''):'<p>Здесь будет текст</p>'}</div></div></div>`});
+  const groups=d.groups||[], grouped=new Set(groups.flatMap(g=>g.ids)), done=new Set();
+  const collageSet=new Set(d.collage||[]);
+  d.photos.forEach(p=>{
+    if(collageSet.has(p.id))return;
+    const emit=g=>{
+      if(g.mosaic){slides.push({cls:'mosaic',ids:g.ids,html:`<div class="mdate">${esc(d.label)}</div><div class="mgrid">${g.ids.map(id=>`<img data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}" src="${P(id)}" alt="">`).join('')}</div>`});return;}
+      slides.push({cls:'day group '+(g.layout||''),ids:g.ids,html:`<header class="dayhead"><span class="label">${esc(d.label)}</span>${g.title?`<h2>${esc(g.title)}</h2>`:''}</header>
+      <div class="daybody"><div class="collage n${g.ids.length} ${g.layout||''}">${g.ids.map(id=>`<div class="cell${(g.contain||[]).includes(id)?' contain':''}"><img src="${P(id)}" alt=""></div>`).join('')}</div>
+      <div class="textcol">
+      ${(g.text||g.text2===undefined)?`<div class="daytext${g.text?'':' empty'}">${g.text?g.text.split(/\n+/).map(t=>`<p>${esc(t)}</p>`).join(''):'<p>Здесь будет текст</p>'}</div>`:''}
+      ${g.text2!==undefined?box(g.text2,'Здесь будет текст про музей'):''}
+      ${g.text3!==undefined?box(g.text3,'Здесь будет текст'):''}
+      </div></div>`});
+    };
+    groups.filter(g=>!done.has(g)&&(g.anchor??g.ids[0])===p.id).forEach(g=>{done.add(g);emit(g)});
+    if(grouped.has(p.id))return;
+    slides.push({cls:'photo'+(p.caption?' has-cap':''),bg:P(p.id),id:p.id,day:d.label,
+    html:`<img class="main" src="${P(p.id)}" loading="lazy" alt="">${p.caption?`<div class="caption">${esc(p.caption)}</div>`:''}<div class="time">${esc(d.label)} · ${p.time}</div>`});
+  });
+});
+slides.forEach((s,i)=>{
+  const el=document.createElement('section');el.className='slide '+s.cls;
+  el.innerHTML=(s.bg?`<div class="bg" style="background-image:url('${s.bg}')"></div>`:'')+s.html;
+  stage.appendChild(el);s.el=el;
+});
+function fit(){document.querySelectorAll('.textcol').forEach(tc=>{
+  const ibs=[...tc.querySelectorAll('.infobox')];
+  const ok=f=>{tc.style.setProperty('--f',f+'px');const dt=tc.querySelector('.daytext');
+    return ibs.every(ib=>ib.scrollHeight<=ib.clientHeight+1)&&(!dt||dt.scrollHeight<=dt.clientHeight+1)&&tc.scrollHeight<=tc.clientHeight+1};
+  let lo=8,hi=ibs.length?17:20;for(let i=0;i<9;i++){const m=(lo+hi)/2;ok(m)?lo=m:hi=m}
+  tc.style.setProperty('--f',(lo-.4)+'px');});}
+addEventListener('resize',fit);fit();addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+function boxes(ars,W,H,g){
+  const n=ars.length;let best=null;
+  const comps=[];(function rec(i,cur){if(i===n){comps.push(cur);return}for(let k=1;k<=n-i;k++)rec(i+k,cur.concat([k]))})(0,[]);
+  [false,true].forEach(tr=>{
+    const A=tr?ars.map(a=>1/a):ars, w=tr?H:W, h=tr?W:H;
+    comps.forEach(rows=>{let i=0,sumH=0;const R=rows.map(k=>{const idx=[...Array(k).keys()].map(j=>i+j);i+=k;
+      const sa=idx.reduce((t,j)=>t+A[j],0), rh=(w-g*(k-1))/sa;sumH+=rh;return {idx,rh,k}});
+      const sc=Math.min(1,(h-g*(rows.length-1))/sumH);
+      let y=(h-(sumH*sc+g*(rows.length-1)))/2, area=0;const out=[];
+      R.forEach(r=>{const rhs=r.rh*sc;let rw=0;r.idx.forEach(j=>rw+=A[j]*rhs);rw+=g*(r.k-1);
+        let x=(w-rw)/2;r.idx.forEach(j=>{const bw=A[j]*rhs;out[j]=tr?{x:y,y:x,w:rhs,h:bw}:{x,y,w:bw,h:rhs};area+=bw*rhs;x+=bw+g});y+=rhs+g});
+      if(!best||area>best.area)best={area,out}});});
+  return best.out;}
+function layoutMosaics(){document.querySelectorAll('.mgrid').forEach(el=>{
+  const W=el.clientWidth,H=el.clientHeight,im=[...el.children],g=Math.max(6,W*.006);
+  const bx=boxes(im.map(i=>+i.dataset.ar),W,H,g);
+  im.forEach((i,k)=>Object.assign(i.style,{left:bx[k].x+'px',top:bx[k].y+'px',width:bx[k].w+'px',height:bx[k].h+'px'}));});}
+addEventListener('resize',layoutMosaics);layoutMosaics();
+let cur=-1;
+function go(n){
+  n=Math.max(0,Math.min(slides.length-1,n));if(n===cur)return;
+  if(cur>=0)slides[cur].el.classList.remove('on');
+  slides[n].el.classList.add('on');cur=n;
+  [n+1,n+2].forEach(k=>{const s=slides[k];if(s&&s.id){new Image().src=P(s.id)}});
+  document.querySelector('#progress i').style.width=(n/(slides.length-1)*100)+'%';
+  document.getElementById('counter').textContent=(n+1)+' / '+slides.length;
+  try{history.replaceState(null,'','#'+(n+1))}catch(e){}
+}
+const ov=document.getElementById('overview');
+function buildOverview(){
+  ov.innerHTML=T.days.map(d=>`<h3>${esc(d.label)} — ${esc(d.title)}</h3><div class="g">`+
+    d.photos.map(p=>`<img loading="lazy" data-id="${p.id}" src="photos/t${String(p.id).padStart(3,'0')}.webp">`).join('')+'</div>').join('');
+}
+ov.addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.id;if(!id)return;
+  go(slides.findIndex(s=>s.id==id||(s.ids&&s.ids.includes(+id))));ov.hidden=true;});
+function toggle(){if(!ov.innerHTML)buildOverview();ov.hidden=!ov.hidden}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('grid').onclick=toggle;
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')go(cur+1);
+  else if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='g'||e.key==='G')toggle();
+  else if(e.key==='Escape')ov.hidden=true;
+  else if(e.key==='f'||e.key==='F'){const d=document,r=d.documentElement;(d.fullscreenElement||d.webkitFullscreenElement)?(d.exitFullscreen||d.webkitExitFullscreen).call(d):(r.requestFullscreen||r.webkitRequestFullscreen).call(r);}
+});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));x0=null});
+go((parseInt(location.hash.slice(1))||1)-1);
+})();

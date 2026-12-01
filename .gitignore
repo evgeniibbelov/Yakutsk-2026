@@ -1,0 +1,5 @@
+.venv/
+originals_copy/
+contact_sheets/
+.DS_Store
+*.backup.json
