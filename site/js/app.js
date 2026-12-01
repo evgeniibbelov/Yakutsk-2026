@@ -37,6 +37,7 @@ slides.forEach((s,i)=>{
   stage.appendChild(el);s.el=el;
 });
 function fit(){document.querySelectorAll('.textcol').forEach(tc=>{
+  if(matchMedia('(max-aspect-ratio:1/1)').matches){tc.style.removeProperty('--f');return}
   const ibs=[...tc.querySelectorAll('.infobox')];
   const ok=f=>{tc.style.setProperty('--f',f+'px');const dt=tc.querySelector('.daytext');
     return ibs.every(ib=>ib.scrollHeight<=ib.clientHeight+1)&&(!dt||dt.scrollHeight<=dt.clientHeight+1)&&tc.scrollHeight<=tc.clientHeight+1};

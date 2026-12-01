@@ -85,3 +85,15 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .collage.row2 .cell:first-child{grid-row:auto}
 .collage.row2 .cell{background:transparent;box-shadow:none}
 .slide.row2 .daybody{grid-template-columns:minmax(0,min(calc(117vh + 10px),74vw)) minmax(0,1fr)}
+
+/* Портретная ориентация (телефоны): фото сверху, текст снизу с прокруткой */
+@media (max-aspect-ratio:1/1){
+ .slide.day .daybody,.slide.solo .daybody,.slide.row2 .daybody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,46%) minmax(0,1fr);gap:1.2vh}
+ .textcol{overflow-y:auto;min-height:0;padding-bottom:1vh;-webkit-overflow-scrolling:touch}
+ .textcol .daytext,.textcol .infobox,.textcol .infobox.empty{flex:0 0 auto;overflow:visible;min-height:0}
+ .textcol .daytext p{font-size:15px;line-height:1.5;max-width:none}
+ .textcol .infobox p{font-size:13.5px;line-height:1.45}
+ .textcol .infobox{margin-top:1vh}
+ .dayhead{height:9vh;padding-top:2.5vh}
+ .daybody{top:11vh}
+}
