@@ -298,3 +298,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.big2 .cell:nth-child(2){grid-column:2;grid-row:1;aspect-ratio:4/3}
 .slide.big2 .textcol{grid-column:2;grid-row:2}
 .slide.big2 .infobox{flex:1 1 0;min-height:0;padding:.55vh .6vw}}
+@media (min-aspect-ratio:1/1){.slide.big2 .infobox p{margin-bottom:.3em;line-height:1.25}}
