@@ -18,7 +18,7 @@ T.days.forEach(d=>{
     const emit=g=>{
       if(g.mosaic){slides.push({cls:'mosaic',ids:g.ids,html:`<div class="mdate">${esc(d.label)}</div><div class="mgrid">${g.ids.map(id=>`<img data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}" src="${P(id)}" alt="">`).join('')}</div>`});return;}
       slides.push({cls:'day group '+(g.layout||''),ids:g.ids,html:`<header class="dayhead"><span class="label">${esc(d.label)}</span>${g.title?`<h2>${esc(g.title)}</h2>`:''}</header>
-      <div class="daybody"><div class="collage n${g.ids.length} ${g.layout||''}">${g.ids.map(id=>`<div class="cell${(g.contain||[]).includes(id)?' contain':''}"><img src="${P(id)}" alt=""></div>`).join('')}</div>
+      <div class="daybody"><div class="collage n${g.ids.length} ${g.layout||''}">${g.ids.map(id=>`<div class="cell${(g.contain||[]).includes(id)?' contain':''}"${g.layout==='fit'?` data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}"`:''}><img src="${P(id)}" alt=""></div>`).join('')}</div>
       <div class="textcol">
       ${(g.text||g.text2===undefined)?`<div class="daytext${g.text?'':' empty'}">${g.text?g.text.split(/\n+/).map(t=>`<p>${esc(t)}</p>`).join(''):'<p>Здесь будет текст</p>'}</div>`:''}
       ${g.text2!==undefined?box(g.text2,'Здесь будет текст про музей'):''}
@@ -61,6 +61,11 @@ function layoutMosaics(){document.querySelectorAll('.mgrid').forEach(el=>{
   const W=el.clientWidth,H=el.clientHeight,im=[...el.children],g=Math.max(6,W*.006);
   const bx=boxes(im.map(i=>+i.dataset.ar),W,H,g);
   im.forEach((i,k)=>Object.assign(i.style,{left:bx[k].x+'px',top:bx[k].y+'px',width:bx[k].w+'px',height:bx[k].h+'px'}));});}
+function layoutFit(){document.querySelectorAll('.collage.fit').forEach(el=>{
+  const W=el.clientWidth,H=el.clientHeight,im=[...el.children],g=10;
+  if(!W||!H)return;const bx=boxes(im.map(i=>+i.dataset.ar),W,H,g);
+  im.forEach((i,k)=>Object.assign(i.style,{left:bx[k].x+'px',top:bx[k].y+'px',width:bx[k].w+'px',height:bx[k].h+'px'}));});}
+addEventListener('resize',layoutFit);layoutFit();addEventListener('load',layoutFit);
 addEventListener('resize',layoutMosaics);layoutMosaics();
 let cur=-1;
 function go(n){

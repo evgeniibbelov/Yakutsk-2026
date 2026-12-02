@@ -97,3 +97,8 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
  .dayhead{height:9vh;padding-top:2.5vh}
  .daybody{top:11vh}
 }
+
+/* fit: фото без обрезки, раскладка считается в JS (layoutFit) */
+.collage.fit{display:block;position:relative}
+.collage.fit .cell{position:absolute;background:transparent}
+@media (max-aspect-ratio:1/1){.slide.fit .daybody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,46%) minmax(0,1fr);gap:1.2vh}}
