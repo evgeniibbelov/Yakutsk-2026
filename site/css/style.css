@@ -201,7 +201,7 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.p3 .infobox{flex:1 1 0;min-height:0}}
 /* слайд 28: фото вертикальное слева, 2 горизонтальных друг над другом, бокс справа, 3 бокса внизу на всю ширину */
 @media (min-aspect-ratio:1/1){
-.slide.p3b .daybody{top:12vh;bottom:7vh;grid-template-columns:minmax(0,39.75vh) minmax(0,34.7vh) minmax(0,1fr);grid-template-rows:minmax(0,26vh) minmax(0,26vh) minmax(0,27vh);gap:1vh 1vw}
+.slide.p3b .daybody{top:12vh;bottom:7vh;grid-template-columns:minmax(0,42.75vh) minmax(0,37.3vh) minmax(0,1fr);grid-template-rows:minmax(0,28vh) minmax(0,28vh) minmax(0,24vh);gap:1vh 1vw}
 .slide.p3b .collage{display:contents}
 .slide.p3b .cell{position:relative;background:transparent;box-shadow:none;min-width:0;min-height:0;overflow:visible}
 .slide.p3b .cell img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;border-radius:6px;object-position:left top}
