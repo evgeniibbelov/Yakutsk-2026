@@ -490,3 +490,7 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.row3 .infobox{flex:1 1 0;min-height:0;padding:.5vh .7vw}}
 /* верх фото подрезан (~15%): ячейка ниже, картинка прижата к низу */
 @media (min-aspect-ratio:1/1){.slide.row3top .cell{aspect-ratio:29/36}.slide.row3top .cell img{object-position:center bottom}}
+/* одиночные фото: шапка с датой слева, как у слайдов-групп (вместо времени справа) */
+.slide.photo img.main{padding:12vh 1vw 7vh}
+.slide.photo.has-cap img.main{padding-bottom:20vh}
+.slide.photo .dayhead{z-index:2}

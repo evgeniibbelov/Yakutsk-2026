@@ -33,7 +33,7 @@ T.days.forEach(d=>{
     groups.filter(g=>!done.has(g)&&(g.anchor??g.ids[0])===p.id).forEach(g=>{done.add(g);emit(g)});
     if(grouped.has(p.id))return;
     slides.push({cls:'photo'+(p.caption?' has-cap':''),bg:P(p.id),id:p.id,day:d.label,
-    html:`<img class="main" src="${P(p.id)}" loading="lazy" alt="">${p.caption?`<div class="caption">${esc(p.caption)}</div>`:''}<div class="time">${esc(d.label)} · ${p.time}</div>`});
+    html:`<img class="main" src="${P(p.id)}" loading="lazy" alt="">${p.caption?`<div class="caption">${esc(p.caption)}</div>`:''}<header class="dayhead"><span class="label">${esc(d.label)}</span></header>`});
   });
 });
 slides.filter(s=>s.after!==undefined).forEach(s=>{const i=slides.indexOf(s);slides.splice(i,1);
