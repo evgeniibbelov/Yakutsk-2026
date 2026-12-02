@@ -177,14 +177,14 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.r20 .infobox,.slide.r20 .infobox.empty{flex:1 1 auto}}
 @media (min-aspect-ratio:1/1){.slide.r20n .textcol{margin-left:0}}
 @media (min-aspect-ratio:1/1){.slide.cols3 .infobox{column-count:3;column-gap:1.6vw}.slide.cols3 .infobox p{break-inside:avoid;margin-bottom:.4em}}
-/* слайд 20: бокс сверху на всю ширину (один столбец, без горизонтальной прокрутки), фото под ним */
+/* слайд 20: фото на всю ширину (4:3 в ряд), над ними 3 бокса с текстом в ряд (фиксированная сетка, без горизонтальной прокрутки) */
 @media (min-aspect-ratio:1/1){
-.slide.top20 .daybody{top:12vh;bottom:7vh;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:1vh 1vw}
+.slide.top20 .daybody{top:12vh;bottom:7vh;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:1vh 1vw}
 .slide.top20 .collage{display:contents}
-.slide.top20 .cell{position:relative;background:transparent;box-shadow:none;min-width:0;min-height:0;overflow:visible}
+.slide.top20 .cell{position:relative;background:transparent;box-shadow:none;min-width:0;min-height:0;overflow:visible;aspect-ratio:4/3;max-height:66vh;justify-self:stretch}
 .slide.top20 .cell img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;border-radius:6px}
 .slide.top20 .cell:nth-child(1){grid-column:1;grid-row:2}.slide.top20 .cell:nth-child(1) img{object-position:right center}
 .slide.top20 .cell:nth-child(2){grid-column:2;grid-row:2}.slide.top20 .cell:nth-child(2) img{object-position:left center}
-.slide.top20 .textcol{grid-column:1/3;grid-row:1}
-.slide.top20 .infobox{flex:0 0 auto;column-count:1;overflow:visible;padding:.8vh 1vw}
-.slide.top20 .infobox p{font-size:clamp(11px,1vw,15px);line-height:1.38;margin:0 0 .35em}}
+.slide.top20 .textcol{grid-column:1/3;grid-row:1;flex-direction:row;gap:1vw}
+.slide.top20 .infobox{flex:1 1 0;min-width:0;overflow:hidden;padding:.8vh .9vw}
+.slide.top20 .infobox p{font-size:var(--f);line-height:1.38;margin:0 0 .35em}}

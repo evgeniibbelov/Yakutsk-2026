@@ -27,6 +27,7 @@ T.days.forEach(d=>{
       ${(g.text||g.text2===undefined)?`<div class="daytext${g.text?'':' empty'}">${g.text?g.text.split(/\n+/).map(t=>`<p>${esc(t)}</p>`).join(''):'<p>Здесь будет текст</p>'}</div>`:''}
       ${g.text2!==undefined?box(g.text2,g.ph||'Здесь будет текст про музей'):''}
       ${g.text3!==undefined?box(g.text3,'Здесь будет текст'):''}
+      ${g.text4!==undefined?box(g.text4,'Здесь будет текст'):''}
       </div>${g.below!==undefined?box(g.below,'Здесь будет текст').replace('class="infobox','class="infobox below'):''}</div>`});
     };
     groups.filter(g=>!done.has(g)&&(g.anchor??g.ids[0])===p.id).forEach(g=>{done.add(g);emit(g)});
