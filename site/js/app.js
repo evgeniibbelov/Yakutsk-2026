@@ -27,7 +27,7 @@ T.days.forEach(d=>{
       ${(g.text||g.text2===undefined)?`<div class="daytext${g.text?'':' empty'}">${g.text?g.text.split(/\n+/).map(t=>`<p>${esc(t)}</p>`).join(''):'<p>Здесь будет текст</p>'}</div>`:''}
       ${g.text2!==undefined?box(g.text2,g.ph||'Здесь будет текст про музей'):''}
       ${g.text3!==undefined?box(g.text3,'Здесь будет текст'):''}
-      </div></div>`});
+      </div>${g.below!==undefined?box(g.below,'Здесь будет текст').replace('class="infobox','class="infobox below'):''}</div>`});
     };
     groups.filter(g=>!done.has(g)&&(g.anchor??g.ids[0])===p.id).forEach(g=>{done.add(g);emit(g)});
     if(grouped.has(p.id))return;
@@ -41,12 +41,20 @@ slides.forEach((s,i)=>{
   stage.appendChild(el);s.el=el;
 });
 function fit(){document.querySelectorAll('.textcol').forEach(tc=>{
+  if(tc.closest('.split18'))return;
   if(matchMedia('(max-aspect-ratio:1/1)').matches){tc.style.removeProperty('--f');return}
   const ibs=[...tc.querySelectorAll('.infobox')];
   const ok=f=>{tc.style.setProperty('--f',f+'px');const dt=tc.querySelector('.daytext');
     return ibs.every(ib=>ib.scrollHeight<=ib.clientHeight+1&&ib.scrollWidth<=ib.clientWidth+1)&&(!dt||dt.scrollHeight<=dt.clientHeight+1)&&tc.scrollHeight<=tc.clientHeight+1};
   let lo=8,hi=ibs.length?17:20;for(let i=0;i<9;i++){const m=(lo+hi)/2;ok(m)?lo=m:hi=m}
   tc.style.setProperty('--f',(lo-.4)+'px');});}
+function fit18(){document.querySelectorAll('.split18 .daybody').forEach(db=>{
+  const ibs=[...db.querySelectorAll('.infobox')],bl=db.querySelector('.infobox.below');
+  if(matchMedia('(max-aspect-ratio:1/1)').matches||!bl){ibs.forEach(i=>i.style.removeProperty('--f'));return}
+  const ok=f=>{ibs.forEach(i=>i.style.setProperty('--f',f+'px'));return bl.scrollHeight<=bl.clientHeight+1&&db.scrollHeight<=db.clientHeight+1};
+  let lo=8,hi=17;for(let i=0;i<9;i++){const m=(lo+hi)/2;ok(m)?lo=m:hi=m}
+  ibs.forEach(i=>i.style.setProperty('--f',(lo-.2)+'px'));});}
+addEventListener('resize',fit18);fit18();addEventListener('load',fit18);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit18);
 addEventListener('resize',fit);fit();addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 function boxes(ars,W,H,g){
   const n=ars.length;let best=null;
