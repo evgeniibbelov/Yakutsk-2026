@@ -102,3 +102,5 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .collage.fit{display:block;position:relative}
 .collage.fit .cell{position:absolute;background:transparent}
 @media (max-aspect-ratio:1/1){.slide.fit .daybody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,46%) minmax(0,1fr);gap:1.2vh}}
+/* fit из 2 горизонтальных фото: колонка по ширине фото, текст вплотную */
+@media (min-aspect-ratio:1/1){.slide.fit .daybody:has(.collage.n2){grid-template-columns:minmax(0,min(53vh,50vw)) minmax(0,1fr)}}
