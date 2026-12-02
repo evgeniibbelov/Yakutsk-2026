@@ -513,18 +513,6 @@
      "cls": "mix4",
      "title": "",
      "text2": ""
-    },
-    {
-     "ids": [
-      142,
-      145,
-      146,
-      147
-     ],
-     "anchor": 142,
-     "cls": "mix4 mix4low",
-     "title": "",
-     "text2": ""
     }
    ],
    "skipCollage": true
