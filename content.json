@@ -525,6 +525,19 @@
      "cls": "pplf3",
      "title": "",
      "text2": ""
+    },
+    {
+     "ids": [
+      153,
+      147,
+      148,
+      151
+     ],
+     "anchor": 147,
+     "cls": "p4box",
+     "title": "",
+     "text2": "",
+     "ph": "Здесь будет текст"
     }
    ],
    "skipCollage": true

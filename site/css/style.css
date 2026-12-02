@@ -543,3 +543,15 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.pplf3 .cell:nth-child(3){grid-column:2;grid-row:1/3}
 .slide.pplf3 .cell:nth-child(4){grid-column:3;grid-row:1/3}
 .slide.pplf3 .textcol{display:none}}
+/* слева крупное фото с человеком и бокс под ним; справа меньшее фото с человеком и два фото рядом под ним */
+@media (min-aspect-ratio:1/1){
+.slide.p4box .daybody{top:11vh;bottom:6.5vh;left:1vw;right:1vw;grid-template-columns:minmax(0,840fr) minmax(0,556fr);grid-template-rows:auto auto minmax(0,1fr);gap:1vh 1vw}
+.slide.p4box .collage{display:contents}
+.slide.p4box .cell{position:relative;background:transparent;box-shadow:none;min-width:0;min-height:0;overflow:hidden;border-radius:6px}
+.slide.p4box .cell img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.slide.p4box .cell:nth-child(1){grid-column:1;grid-row:1;aspect-ratio:4/3}
+.slide.p4box .cell:nth-child(2){grid-column:2;grid-row:1;aspect-ratio:4/3}
+.slide.p4box .cell:nth-child(3){grid-column:2;grid-row:2/4;width:50%}
+.slide.p4box .cell:nth-child(4){grid-column:2;grid-row:2/4;width:calc(50% - .5vw);justify-self:end}
+.slide.p4box .textcol{grid-column:1;grid-row:2/4}
+.slide.p4box .infobox{flex:1 1 0;min-height:0;padding:.5vh .6vw}}
