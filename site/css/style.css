@@ -395,3 +395,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.mosaic4 .cell:nth-child(3) img{object-position:35% 50%}
 .slide.mosaic4 .cell:nth-child(4){grid-column:3;grid-row:2}
 .slide.mosaic4 .textcol{display:none}}
+@media (min-aspect-ratio:1/1){.slide.big3 .daybody{grid-template-rows:34.2vh 34.2vh minmax(0,1fr)}}
