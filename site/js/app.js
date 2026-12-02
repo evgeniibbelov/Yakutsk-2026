@@ -28,7 +28,7 @@ T.days.forEach(d=>{
       ${g.text2!==undefined?box(g.text2,g.ph||'Здесь будет текст про музей'):''}
       ${g.text3!==undefined?box(g.text3,'Здесь будет текст'):''}
       ${g.text4!==undefined?box(g.text4,'Здесь будет текст'):''}
-      </div>${g.below!==undefined?box(g.below,'Здесь будет текст').replace('class="infobox','class="infobox below'):''}</div>`});
+      </div>${g.belowRow?`<div class="belowrow">${g.belowRow.map(t=>box(t,'')).join('')}</div>`:''}${g.below!==undefined?box(g.below,'Здесь будет текст').replace('class="infobox','class="infobox below'):''}</div>`});
     };
     groups.filter(g=>!done.has(g)&&(g.anchor??g.ids[0])===p.id).forEach(g=>{done.add(g);emit(g)});
     if(grouped.has(p.id))return;
@@ -41,7 +41,7 @@ slides.forEach((s,i)=>{
   el.innerHTML=(s.bg?`<div class="bg" style="background-image:url('${s.bg}')"></div>`:'')+s.html;
   stage.appendChild(el);s.el=el;
 });
-function fit(){document.querySelectorAll('.textcol').forEach(tc=>{
+function fit(){document.querySelectorAll('.textcol,.belowrow').forEach(tc=>{
   if(tc.closest('.split18'))return;
   if(matchMedia('(max-aspect-ratio:1/1)').matches){tc.style.removeProperty('--f');return}
   const ibs=[...tc.querySelectorAll('.infobox')];
