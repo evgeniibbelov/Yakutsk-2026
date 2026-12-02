@@ -277,3 +277,14 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.pp3 .textcol{grid-column:1;grid-row:2}
 .slide.pp3 .infobox{flex:1 1 0;min-height:0}}
 @media (min-aspect-ratio:1/1){.slide.pp3 .infobox{padding:.55vh .6vw}.slide.pp3 .infobox p{margin-bottom:.25em;line-height:1.25}}
+/* 3 горизонтальных фото: большое слева на всю высоту, два меньших друг над другом справа, бокс под ними */
+@media (min-aspect-ratio:1/1){
+.slide.big3 .daybody{top:12vh;bottom:7vh;grid-template-columns:minmax(0,108vh) minmax(0,1fr);grid-template-rows:32.2vh 32.2vh minmax(0,1fr);gap:1vh 1vw}
+.slide.big3 .collage{display:contents}
+.slide.big3 .cell{position:relative;background:transparent;box-shadow:none;min-width:0;min-height:0;overflow:visible}
+.slide.big3 .cell img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;border-radius:6px;object-position:left top}
+.slide.big3 .cell:nth-child(1){grid-column:1;grid-row:1/4}
+.slide.big3 .cell:nth-child(2){grid-column:2;grid-row:1}
+.slide.big3 .cell:nth-child(3){grid-column:2;grid-row:2}
+.slide.big3 .textcol{grid-column:2;grid-row:3}
+.slide.big3 .infobox{flex:1 1 0;min-height:0;padding:.55vh .6vw}}
