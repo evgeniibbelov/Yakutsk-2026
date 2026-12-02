@@ -111,3 +111,8 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 /* слайд без текстового бокса: фото на всю область */
 .slide.notext .textcol{display:none}
 .slide.notext .daybody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+/* текстовый бокс сверху на всю ширину, фото ниже */
+@media (min-aspect-ratio:1/1){.slide.texttop .daybody{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:1.5vh}
+.slide.texttop .textcol{order:-1}
+.slide.texttop .infobox{flex:0 0 auto;overflow:visible}
+.slide.texttop .infobox p{font-size:calc(var(--f)*1.15);line-height:1.5;margin:0}}
