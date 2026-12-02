@@ -323,3 +323,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.horse4 .infobox{flex:1 1 0;min-height:0;padding:.55vh .6vw}}
 @media (min-aspect-ratio:1/1){.slide.horse4 .infobox p{margin-bottom:.4em;line-height:1.3}}
 @media (min-aspect-ratio:1/1){.slide.horse4 .textcol{gap:.8vh}.slide.horse4 .infobox{padding:.5vh .5vw}.slide.horse4 .infobox p{margin-bottom:.2em;line-height:1.2}}
+@media (min-aspect-ratio:1/1){.slide.horse4 .infobox:nth-child(1){flex:36 1 0}.slide.horse4 .infobox:nth-child(2){flex:64 1 0}}
