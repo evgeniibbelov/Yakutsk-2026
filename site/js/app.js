@@ -51,9 +51,10 @@ function fit(){document.querySelectorAll('.textcol').forEach(tc=>{
 function fit18(){document.querySelectorAll('.split18 .daybody').forEach(db=>{
   const ibs=[...db.querySelectorAll('.infobox')],bl=db.querySelector('.infobox.below');
   if(matchMedia('(max-aspect-ratio:1/1)').matches||!bl){ibs.forEach(i=>i.style.removeProperty('--f'));return}
-  const ok=f=>{ibs.forEach(i=>i.style.setProperty('--f',f+'px'));return bl.scrollHeight<=bl.clientHeight+1&&db.scrollHeight<=db.clientHeight+1};
+  const set=f=>ibs.forEach(i=>i.style.setProperty('--f',(i===bl?f*1.0:f*1.2)+'px'));
+  const ok=f=>{set(f);return bl.scrollHeight<=bl.clientHeight+1&&db.scrollHeight<=db.clientHeight+1};
   let lo=8,hi=17;for(let i=0;i<9;i++){const m=(lo+hi)/2;ok(m)?lo=m:hi=m}
-  ibs.forEach(i=>i.style.setProperty('--f',(lo-.2)+'px'));});}
+  set(lo-.2);});}
 addEventListener('resize',fit18);fit18();addEventListener('load',fit18);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit18);
 addEventListener('resize',fit);fit();addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 function boxes(ars,W,H,g){
