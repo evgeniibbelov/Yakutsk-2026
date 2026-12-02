@@ -495,3 +495,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.photo.has-cap img.main{padding-bottom:20vh}
 .slide.photo .dayhead{z-index:2}
 @media (min-aspect-ratio:1/1){.slide.row3 .textcol{flex-direction:row;gap:.8vw}.slide.row3 .infobox{min-width:0;overflow:hidden}.slide.row3 .infobox p{margin-bottom:.3em;line-height:1.3}}
+@media (min-aspect-ratio:1/1){.slide.row3top2 .cell{aspect-ratio:25/29}.slide.row3top2 .cell img{object-position:center bottom}}
