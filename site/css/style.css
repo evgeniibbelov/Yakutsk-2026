@@ -324,3 +324,12 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.horse4 .infobox p{margin-bottom:.4em;line-height:1.3}}
 @media (min-aspect-ratio:1/1){.slide.horse4 .textcol{gap:.8vh}.slide.horse4 .infobox{padding:.5vh .5vw}.slide.horse4 .infobox p{margin-bottom:.2em;line-height:1.2}}
 @media (min-aspect-ratio:1/1){.slide.horse4 .infobox:nth-child(1){flex:31 1 0}.slide.horse4 .infobox:nth-child(2){flex:69 1 0}}
+/* 2 фото (обрезаны под ~0.93) занимают весь слайд, без боксов */
+@media (min-aspect-ratio:1/1){
+.slide.duofull .daybody{top:11vh;bottom:6.5vh;left:1vw;right:1vw;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:1vw}
+.slide.duofull .collage{display:contents}
+.slide.duofull .cell{position:relative;background:transparent;box-shadow:none;min-width:0;min-height:0;overflow:hidden;border-radius:6px}
+.slide.duofull .cell img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.slide.duofull .cell:nth-child(1){grid-column:1;grid-row:1}
+.slide.duofull .cell:nth-child(2){grid-column:2;grid-row:1}
+.slide.duofull .textcol{display:none}}
