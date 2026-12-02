@@ -450,3 +450,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.pbox3 .textcol{grid-column:1/3;grid-row:2}
 .slide.pbox3 .infobox{flex:1 1 0;min-height:0;padding:.5vh .7vw}}
 @media (min-aspect-ratio:1/1){.slide.duo43 .textcol{flex-direction:row;gap:.8vw}.slide.duo43 .infobox{min-width:0;overflow:hidden;padding:.5vh .6vw}.slide.duo43 .infobox p{margin-bottom:.25em;line-height:1.25}}
+@media (min-aspect-ratio:1/1){.slide.pbox3 .textcol{flex-direction:row;gap:.8vw}.slide.pbox3 .infobox{min-width:0;overflow:hidden;padding:.5vh .6vw}.slide.pbox3 .infobox p{margin-bottom:.25em;line-height:1.25}}
