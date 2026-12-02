@@ -21,7 +21,8 @@ def conv(p):
 
 if __name__ == "__main__":
     idx = [p for p in json.load(open(f"{ROOT}/photos_index.json"))
-           if p.get("status") != "rejected" and p["dt"].startswith("2026-08")]
+           if p.get("status") != "rejected" and p["dt"].startswith("2026-08")
+           and p["id"] not in json.load(open(CONTENT)).get("hidden", [])]
     idx.sort(key=lambda p: p["dt"])
     with ProcessPoolExecutor() as ex: list(ex.map(conv, idx, chunksize=8))
     c = json.load(open(CONTENT)) if os.path.exists(CONTENT) else {}
