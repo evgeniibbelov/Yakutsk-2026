@@ -531,3 +531,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.pplf2 .cell:nth-child(1){grid-column:1;height:auto;aspect-ratio:4/3}
 .slide.pplf2 .cell:nth-child(2){grid-column:2;height:82.6vh}
 .slide.pplf2 .cell:nth-child(3){grid-column:3;height:82.6vh}}
+@media (min-aspect-ratio:1/1){.slide.pplf2 .cell:nth-child(2),.slide.pplf2 .cell:nth-child(3){aspect-ratio:auto;width:100%}}
