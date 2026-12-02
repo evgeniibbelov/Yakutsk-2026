@@ -43,6 +43,9 @@ slides.forEach((s,i)=>{
 });
 function fit(){document.querySelectorAll('.textcol,.belowrow').forEach(tc=>{
   if(tc.closest('.split18'))return;
+  if(tc.closest('.row4')){[...tc.querySelectorAll('.infobox')].forEach(ib=>{let lo=8,hi=34;
+    for(let i=0;i<10;i++){const m=(lo+hi)/2;ib.style.setProperty('--f',m+'px');(ib.scrollHeight<=ib.clientHeight+1&&ib.scrollWidth<=ib.clientWidth+1)?lo=m:hi=m}
+    ib.style.setProperty('--f',(lo-.2)+'px')});return}
   if(matchMedia('(max-aspect-ratio:1/1)').matches){tc.style.removeProperty('--f');return}
   const ibs=[...tc.querySelectorAll('.infobox')];
   const ok=f=>{tc.style.setProperty('--f',f+'px');const dt=tc.querySelector('.daytext');
