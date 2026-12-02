@@ -21,7 +21,7 @@ T.days.forEach(d=>{
     if(collageSet.has(p.id))return;
     const emit=g=>{
       if(g.mosaic){slides.push({cls:'mosaic',ids:g.ids,html:`<div class="mdate">${esc(d.label)}</div><div class="mgrid">${g.ids.map(id=>`<img data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}" src="${P(id)}" alt="">`).join('')}</div>`});return;}
-      slides.push({cls:'day group '+(g.layout||'')+(g.cls?' '+g.cls:''),ids:g.ids,html:`<header class="dayhead"><span class="label">${esc(d.label)}</span>${g.title?`<h2>${esc(g.title)}</h2>`:''}</header>
+      slides.push({after:g.after,cls:'day group '+(g.layout||'')+(g.cls?' '+g.cls:''),ids:g.ids,html:`<header class="dayhead"><span class="label">${esc(d.label)}</span>${g.title?`<h2>${esc(g.title)}</h2>`:''}</header>
       <div class="daybody"><div class="collage n${g.ids.length+(g.extra||[]).length} ${g.layout||''}">${g.ids.map(id=>`<div class="cell${(g.contain||[]).includes(id)?' contain':''}"${g.layout==='fit'?` data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}"`:''}><img src="${P(id)}" alt=""></div>`).join('')}${(g.extra||[]).map(x=>`<div class="cell" data-ar="${x.ar}"><img src="${x.src}${V}" alt=""></div>`).join('')}</div>
       <div class="textcol">
       ${(g.text||g.text2===undefined)?`<div class="daytext${g.text?'':' empty'}">${g.text?g.text.split(/\n+/).map(t=>`<p>${esc(t)}</p>`).join(''):'<p>Здесь будет текст</p>'}</div>`:''}
@@ -36,6 +36,8 @@ T.days.forEach(d=>{
     html:`<img class="main" src="${P(p.id)}" loading="lazy" alt="">${p.caption?`<div class="caption">${esc(p.caption)}</div>`:''}<div class="time">${esc(d.label)} · ${p.time}</div>`});
   });
 });
+slides.filter(s=>s.after!==undefined).forEach(s=>{const i=slides.indexOf(s);slides.splice(i,1);
+  const j=slides.findIndex(t=>t!==s&&t.ids&&t.ids.includes(s.after));slides.splice(j<0?i:j+1,0,s)});
 slides.forEach((s,i)=>{
   const el=document.createElement('section');el.className='slide '+s.cls;
   el.innerHTML=(s.bg?`<div class="bg" style="background-image:url('${s.bg}')"></div>`:'')+s.html;
