@@ -224,3 +224,11 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.p3c .textcol{display:none}
 .slide.p3c .belowrow{grid-column:2/4;grid-row:2;display:flex;gap:.8vw;min-height:0}
 .slide.p3c .belowrow .infobox{min-width:0;overflow:hidden;padding:.8vh .7vw}}
+/* 4 вертикальных фото в ряд на всю ширину, над ними бокс для текста */
+@media (min-aspect-ratio:1/1){
+.slide.row4 .daybody{top:12vh;bottom:7vh;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;gap:1vh 1vw}
+.slide.row4 .collage{display:contents}
+.slide.row4 .cell{position:relative;background:transparent;box-shadow:none;min-width:0;min-height:0;overflow:visible;aspect-ratio:3/4;max-height:68vh;grid-row:2}
+.slide.row4 .cell img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;border-radius:6px;object-position:center bottom}
+.slide.row4 .textcol{grid-column:1/5;grid-row:1}
+.slide.row4 .infobox{flex:1 1 0;min-height:0}}
