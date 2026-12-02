@@ -139,7 +139,19 @@
   "2026-08-05": {
    "title": "День 2",
    "text": "",
-   "collage": []
+   "collage": [],
+   "groups": [
+    {
+     "ids": [
+      36,
+      40
+     ],
+     "layout": "fit",
+     "cls": "notext",
+     "title": "",
+     "text": ""
+    }
+   ]
   },
   "2026-08-06": {
    "title": "День 3",

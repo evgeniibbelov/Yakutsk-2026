@@ -108,3 +108,6 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.twocol .daybody{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
 .slide.twocol .infobox{column-count:2;column-gap:1.2vw}
 .slide.twocol .infobox p{break-inside:avoid}}
+/* слайд без текстового бокса: фото на всю область */
+.slide.notext .textcol{display:none}
+.slide.notext .daybody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
