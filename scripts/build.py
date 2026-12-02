@@ -28,7 +28,7 @@ if __name__ == "__main__":
     idx.sort(key=lambda p: p["dt"])
     with ProcessPoolExecutor() as ex: list(ex.map(conv, idx, chunksize=8))
     c = json.load(open(CONTENT)) if os.path.exists(CONTENT) else {}
-    c.setdefault("title", "Пелагеейское движение, Якутск (2026)")
+    c.setdefault("title", "Пелагейское движение, Якутск (2026)")
     c.setdefault("subtitle", "Фотоистория поездки · 4–11 августа 2026")
     c.setdefault("cover", idx[0]["id"]); c.setdefault("days", {}); c.setdefault("captions", {})
     days = []
