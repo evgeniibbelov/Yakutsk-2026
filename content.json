@@ -350,6 +350,18 @@
      "cls": "quadfull",
      "title": "",
      "text2": ""
+    },
+    {
+     "ids": [
+      99,
+      98,
+      97,
+      100
+     ],
+     "anchor": 97,
+     "cls": "mosaic4",
+     "title": "",
+     "text2": ""
     }
    ]
   },
