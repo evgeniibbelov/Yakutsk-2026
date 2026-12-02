@@ -371,3 +371,14 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.duobox .daybody{grid-template-columns:70.7fr 82.9fr;justify-content:stretch;grid-template-rows:auto minmax(0,1fr);gap:1vh 1vw}
 .slide.duobox .cell:nth-child(1){aspect-ratio:1.1333}
 .slide.duobox .cell:nth-child(2){aspect-ratio:auto;height:100%}}
+/* 4 фото 2x2 на весь слайд, без боксов (обрезка по высоте через cover, смещена вниз, чтобы оставить катамараны) */
+@media (min-aspect-ratio:1/1){
+.slide.quadfull .daybody{top:11vh;bottom:6.5vh;left:1vw;right:1vw;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1vh 1vw}
+.slide.quadfull .collage{display:contents}
+.slide.quadfull .cell{position:relative;background:transparent;box-shadow:none;min-width:0;min-height:0;overflow:hidden;border-radius:6px}
+.slide.quadfull .cell img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center 72%}
+.slide.quadfull .cell:nth-child(1){grid-column:1;grid-row:1}
+.slide.quadfull .cell:nth-child(2){grid-column:2;grid-row:1}
+.slide.quadfull .cell:nth-child(3){grid-column:1;grid-row:2}
+.slide.quadfull .cell:nth-child(4){grid-column:2;grid-row:2}
+.slide.quadfull .textcol{display:none}}
