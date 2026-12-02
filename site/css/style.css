@@ -232,3 +232,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.row4 .cell img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;border-radius:6px;object-position:center bottom}
 .slide.row4 .textcol{grid-column:1/5;grid-row:1}
 .slide.row4 .infobox{flex:1 1 0;min-height:0}}
+@media (min-aspect-ratio:1/1){.slide.row4 .cell:nth-child(1){grid-column:1}.slide.row4 .cell:nth-child(2){grid-column:2}.slide.row4 .cell:nth-child(3){grid-column:3}.slide.row4 .cell:nth-child(4){grid-column:4}}
