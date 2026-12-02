@@ -105,4 +105,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 /* fit из 2 горизонтальных фото: колонка по ширине фото, текст вплотную */
 @media (min-aspect-ratio:1/1){.slide.fit .daybody:has(.collage.n2){grid-template-columns:minmax(0,min(53vh,50vw)) minmax(0,1fr)}}
 /* вводный слайд про Якутск: крупное фото + длинный бокс */
-@media (min-aspect-ratio:1/1){.slide.intro .daybody{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}}
+@media (min-aspect-ratio:1/1){.slide.intro .daybody{grid-template-columns:minmax(0,2.25fr) minmax(0,1fr)}}
