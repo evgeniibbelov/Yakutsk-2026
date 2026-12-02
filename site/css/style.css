@@ -154,3 +154,8 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.split18 .infobox,.slide.split18 .infobox.empty{flex:0 0 auto;padding:1.2vh 1vw}}
 
 .slide.split18 .infobox,.slide.split18 .infobox.empty{padding:.6vh .8vw}
+/* слайд только с текстом: бокс на всю ширину в 3 колонки */
+@media (min-aspect-ratio:1/1){.slide.textonly .daybody{grid-template-columns:minmax(0,1fr);top:12vh;bottom:7vh}
+.slide.textonly .collage{display:none}
+.slide.textonly .infobox{column-count:3;column-gap:2vw;padding:2vh 1.6vw}
+.slide.textonly .infobox p{break-inside:avoid;font-size:var(--f);line-height:1.5;margin-bottom:.8em}}
