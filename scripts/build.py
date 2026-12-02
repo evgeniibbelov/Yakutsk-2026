@@ -7,12 +7,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, OUT = f"{ROOT}/originals_copy", f"{ROOT}/site/photos"
 CONTENT = f"{ROOT}/content.json"
 FORCE = "--force" in sys.argv
+CROPS = (json.load(open(CONTENT)) if os.path.exists(CONTENT) else {}).get("crops", {})  # {id: [l,t,r,b] доли}
 MONTHS = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"]
 
 def conv(p):
     full, thumb = f"{OUT}/{p['id']:03d}.webp", f"{OUT}/t{p['id']:03d}.webp"
     if not FORCE and os.path.exists(full) and os.path.exists(thumb): return
     im = ImageOps.exif_transpose(Image.open(f"{SRC}/{p['name']}")).convert("RGB")
+    cr = CROPS.get(str(p["id"]))
+    if cr: W, H = im.size; im = im.crop((int(cr[0]*W), int(cr[1]*H), int(cr[2]*W), int(cr[3]*H)))
     a = im.copy(); a.thumbnail((1920, 1920), Image.LANCZOS); a.save(full, "WEBP", quality=78, method=6)
     b = im.copy(); b.thumbnail((400, 400), Image.LANCZOS); b.save(thumb, "WEBP", quality=70)
 

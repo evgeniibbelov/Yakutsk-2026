@@ -122,3 +122,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.texttop .infobox p:nth-child(3){grid-column:2;grid-row:2}
 .slide.texttop .infobox p:nth-child(4){grid-column:3;grid-row:1}
 .slide.texttop .infobox p{font-size:clamp(12px,1.05vw,16px);line-height:1.42;margin:0 0 .5em}}
+@media (min-aspect-ratio:1/1){.slide.texttop .infobox.empty{display:flex;padding:.8vh 1vw}}

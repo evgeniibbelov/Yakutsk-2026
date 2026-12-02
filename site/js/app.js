@@ -24,7 +24,7 @@ T.days.forEach(d=>{
       <div class="daybody"><div class="collage n${g.ids.length+(g.extra||[]).length} ${g.layout||''}">${g.ids.map(id=>`<div class="cell${(g.contain||[]).includes(id)?' contain':''}"${g.layout==='fit'?` data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}"`:''}><img src="${P(id)}" alt=""></div>`).join('')}${(g.extra||[]).map(x=>`<div class="cell" data-ar="${x.ar}"><img src="${x.src}" alt=""></div>`).join('')}</div>
       <div class="textcol">
       ${(g.text||g.text2===undefined)?`<div class="daytext${g.text?'':' empty'}">${g.text?g.text.split(/\n+/).map(t=>`<p>${esc(t)}</p>`).join(''):'<p>Здесь будет текст</p>'}</div>`:''}
-      ${g.text2!==undefined?box(g.text2,'Здесь будет текст про музей'):''}
+      ${g.text2!==undefined?box(g.text2,g.ph||'Здесь будет текст про музей'):''}
       ${g.text3!==undefined?box(g.text3,'Здесь будет текст'):''}
       </div></div>`});
     };
