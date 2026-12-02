@@ -43,7 +43,7 @@ function fit(){document.querySelectorAll('.textcol').forEach(tc=>{
   if(matchMedia('(max-aspect-ratio:1/1)').matches){tc.style.removeProperty('--f');return}
   const ibs=[...tc.querySelectorAll('.infobox')];
   const ok=f=>{tc.style.setProperty('--f',f+'px');const dt=tc.querySelector('.daytext');
-    return ibs.every(ib=>ib.scrollHeight<=ib.clientHeight+1)&&(!dt||dt.scrollHeight<=dt.clientHeight+1)&&tc.scrollHeight<=tc.clientHeight+1};
+    return ibs.every(ib=>ib.scrollHeight<=ib.clientHeight+1&&ib.scrollWidth<=ib.clientWidth+1)&&(!dt||dt.scrollHeight<=dt.clientHeight+1)&&tc.scrollHeight<=tc.clientHeight+1};
   let lo=8,hi=ibs.length?17:20;for(let i=0;i<9;i++){const m=(lo+hi)/2;ok(m)?lo=m:hi=m}
   tc.style.setProperty('--f',(lo-.4)+'px');});}
 addEventListener('resize',fit);fit();addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
