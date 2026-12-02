@@ -47,8 +47,8 @@ function fit(){document.querySelectorAll('.textcol,.belowrow').forEach(tc=>{
   if(tc.closest('.split18'))return;
   if(tc.closest('.row4,.top20,.fit2,.pp2,.pp3,.big2,.horse4,.grid22,.duobox,.big3b,.pbox2,.duo43,.pbox3,.pp2v,.pp5')){const _ib=[...tc.querySelectorAll('.infobox')];
     const fitOne=ib=>{let lo=8,hi=34;for(let i=0;i<10;i++){const m=(lo+hi)/2;ib.style.setProperty('--f',m+'px');(ib.scrollHeight<=ib.clientHeight+1&&ib.scrollWidth<=ib.clientWidth+1)?lo=m:hi=m}ib.style.setProperty('--f',(lo-.2)+'px');return lo};
-    if(tc.closest('.top20,.fit2,.pp2,.row4,.horse4,.grid22,.pbox2,.duo43,.pbox3,.pp2v,.pp5')){const w=_ib.map(ib=>Math.max(200,ib.textContent.length));
-      for(let k=0;k<8;k++){_ib.forEach((ib,i)=>ib.style.flex=w[i]+' 1 0');const f=_ib.map(fitOne),mean=f.reduce((a,b)=>a+b)/f.length;f.forEach((x,i)=>w[i]*=Math.pow(mean/x,1.2))}
+    if(tc.closest('.top20,.fit2,.pp2,.row4,.horse4,.grid22,.pbox2,.duo43,.pbox3,.pp2v,.pp5')){const w=_ib.map(ib=>_ib.some(x=>x.classList.contains('empty'))?1000:Math.max(200,ib.textContent.length));
+      for(let k=0;k<(_ib.some(ib=>ib.classList.contains('empty'))?0:8);k++){_ib.forEach((ib,i)=>ib.style.flex=w[i]+' 1 0');const f=_ib.map(fitOne),mean=f.reduce((a,b)=>a+b)/f.length;f.forEach((x,i)=>w[i]*=Math.pow(mean/x,1.2))}
       _ib.forEach((ib,i)=>ib.style.flex=w[i]+' 1 0')}
     _ib.forEach(fitOne);return}
   if(matchMedia('(max-aspect-ratio:1/1)').matches){tc.style.removeProperty('--f');return}
