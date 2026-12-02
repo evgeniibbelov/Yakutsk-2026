@@ -1,12 +1,13 @@
 (function(){
 const T=window.TRIP, stage=document.getElementById('stage');
-const P=id=>'photos/'+String(id).padStart(3,'0')+'.webp';
+const V='?v='+(T.v||0);
+const P=id=>'photos/'+String(id).padStart(3,'0')+'.webp'+V;
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const slides=[]; // {html, cls, bg}
 slides.push({cls:'cover',bg:P(T.cover),html:`<div class="center"><h1>${esc(T.title)}</h1><div class="sub">${esc(T.subtitle)}</div></div>`});
 const box=(t,ph)=>`<aside class="infobox${t?'':' empty'}">${t?t.split(/\n/).map(l=>l.trim()?`<p>${esc(l).replace(/^([^.]{3,45}\(\d{4}\)\.)/,'<b>$1</b>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`:'<hr>').join(''):`<p>${ph}</p>`}</aside>`;
 if(T.intro){const I=T.intro;slides.push({cls:'day group fit intro',ids:[],html:`<header class="dayhead"><span class="label">${esc(I.label||'')}</span></header>
-  <div class="daybody"><div class="collage n1 fit"><div class="cell" data-ar="${I.ar||1.5}"><img src="${I.photo}" alt=""></div></div>
+  <div class="daybody"><div class="collage n1 fit"><div class="cell" data-ar="${I.ar||1.5}"><img src="${I.photo}${V}" alt=""></div></div>
   <div class="textcol">${box(I.text,'')}</div></div>`});}
 T.days.forEach(d=>{
   const col=d.collage||d.photos.slice(0,3).map(p=>p.id), n=d.collage?col.length:0;
@@ -21,7 +22,7 @@ T.days.forEach(d=>{
     const emit=g=>{
       if(g.mosaic){slides.push({cls:'mosaic',ids:g.ids,html:`<div class="mdate">${esc(d.label)}</div><div class="mgrid">${g.ids.map(id=>`<img data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}" src="${P(id)}" alt="">`).join('')}</div>`});return;}
       slides.push({cls:'day group '+(g.layout||'')+(g.cls?' '+g.cls:''),ids:g.ids,html:`<header class="dayhead"><span class="label">${esc(d.label)}</span>${g.title?`<h2>${esc(g.title)}</h2>`:''}</header>
-      <div class="daybody"><div class="collage n${g.ids.length+(g.extra||[]).length} ${g.layout||''}">${g.ids.map(id=>`<div class="cell${(g.contain||[]).includes(id)?' contain':''}"${g.layout==='fit'?` data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}"`:''}><img src="${P(id)}" alt=""></div>`).join('')}${(g.extra||[]).map(x=>`<div class="cell" data-ar="${x.ar}"><img src="${x.src}" alt=""></div>`).join('')}</div>
+      <div class="daybody"><div class="collage n${g.ids.length+(g.extra||[]).length} ${g.layout||''}">${g.ids.map(id=>`<div class="cell${(g.contain||[]).includes(id)?' contain':''}"${g.layout==='fit'?` data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}"`:''}><img src="${P(id)}" alt=""></div>`).join('')}${(g.extra||[]).map(x=>`<div class="cell" data-ar="${x.ar}"><img src="${x.src}${V}" alt=""></div>`).join('')}</div>
       <div class="textcol">
       ${(g.text||g.text2===undefined)?`<div class="daytext${g.text?'':' empty'}">${g.text?g.text.split(/\n+/).map(t=>`<p>${esc(t)}</p>`).join(''):'<p>Здесь будет текст</p>'}</div>`:''}
       ${g.text2!==undefined?box(g.text2,g.ph||'Здесь будет текст про музей'):''}

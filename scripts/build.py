@@ -40,6 +40,6 @@ if __name__ == "__main__":
             "ar": round((lambda s: s[0]/s[1])(Image.open(f"{OUT}/{p['id']:03d}.webp").size), 4)})
     for k in c["captions"]: pass
     json.dump(c, open(CONTENT, "w"), ensure_ascii=False, indent=1)
-    data = {"title": c["title"], "subtitle": c["subtitle"], "cover": c["cover"], "days": days, "intro": c.get("intro")}
+    data = {"title": c["title"], "subtitle": c["subtitle"], "cover": c["cover"], "days": days, "intro": c.get("intro"), "v": int(__import__("time").time())}
     open(f"{ROOT}/site/data/data.js", "w").write("window.TRIP = " + json.dumps(data, ensure_ascii=False) + ";\n")
     print(len(idx), "photos,", len(days), "days")
