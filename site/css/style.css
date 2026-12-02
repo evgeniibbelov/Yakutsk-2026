@@ -105,6 +105,6 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 /* вводный слайд про Якутск: крупное фото + длинный бокс */
 @media (min-aspect-ratio:1/1){.slide.intro .daybody{grid-template-columns:minmax(0,2.25fr) minmax(0,1fr)}}
 /* слайд с длинным текстом: бокс в две колонки, фото крупнее слева */
-@media (min-aspect-ratio:1/1){.slide.twocol .daybody{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media (min-aspect-ratio:1/1){.slide.twocol .daybody{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
 .slide.twocol .infobox{column-count:2;column-gap:1.2vw}
 .slide.twocol .infobox p{break-inside:avoid}}
