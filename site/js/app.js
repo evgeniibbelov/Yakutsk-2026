@@ -5,6 +5,9 @@ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[
 const slides=[]; // {html, cls, bg}
 slides.push({cls:'cover',bg:P(T.cover),html:`<div class="center"><h1>${esc(T.title)}</h1><div class="sub">${esc(T.subtitle)}</div></div>`});
 const box=(t,ph)=>`<aside class="infobox${t?'':' empty'}">${t?t.split(/\n/).map(l=>l.trim()?`<p>${esc(l).replace(/^([^.]{3,45}\(\d{4}\)\.)/,'<b>$1</b>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`:'<hr>').join(''):`<p>${ph}</p>`}</aside>`;
+if(T.intro){const I=T.intro;slides.push({cls:'day group fit intro',ids:[],html:`<header class="dayhead"><span class="label">${esc(I.label||'')}</span></header>
+  <div class="daybody"><div class="collage n1 fit"><div class="cell" data-ar="${I.ar||1.5}"><img src="${I.photo}" alt=""></div></div>
+  <div class="textcol">${box(I.text,'')}</div></div>`});}
 T.days.forEach(d=>{
   const col=d.collage||d.photos.slice(0,3).map(p=>p.id), n=d.collage?col.length:0;
   slides.push({cls:'day',ids:d.collage||[],
