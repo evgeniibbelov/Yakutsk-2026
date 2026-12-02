@@ -160,5 +160,5 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.textonly .infobox{column-count:3;column-gap:2vw;padding:2vh 1.6vw}
 .slide.textonly .infobox p{break-inside:avoid;font-size:var(--f);line-height:1.5;margin-bottom:.8em}}
 /* слайд 17: 3 фото слева (подбор раскладки в JS), текст справа */
-@media (min-aspect-ratio:1/1){.slide.wide17 .daybody{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);top:12vh;bottom:7vh}
-.slide.wide17 .infobox{column-count:1}}
+@media (min-aspect-ratio:1/1){.slide.wide17 .daybody{grid-template-columns:minmax(0,min(93vh,62vw)) minmax(0,1fr);gap:1vw;top:12vh;bottom:7vh}
+.slide.wide17 .infobox{column-count:1;flex:1 1 auto}}
