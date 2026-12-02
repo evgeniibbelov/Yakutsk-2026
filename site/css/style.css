@@ -505,3 +505,14 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.solo43 .textcol{grid-column:2;grid-row:1}
 .slide.solo43 .infobox{flex:1 1 0;min-height:0;padding:.6vh .7vw}
 .slide.solo43 .infobox p{line-height:1.3}}
+/* вертикальное фото на всю высоту слева; справа два 4:3 в ряд и широкое внизу, без боксов */
+@media (min-aspect-ratio:1/1){
+.slide.mix4 .daybody{top:11vh;bottom:6.5vh;left:1vw;right:1vw;grid-template-columns:61.9vh repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);gap:1vh 1vw}
+.slide.mix4 .collage{display:contents}
+.slide.mix4 .cell{position:relative;background:transparent;box-shadow:none;min-width:0;min-height:0;overflow:hidden;border-radius:6px}
+.slide.mix4 .cell img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.slide.mix4 .cell:nth-child(1){grid-column:1;grid-row:1/3}
+.slide.mix4 .cell:nth-child(2){grid-column:2;grid-row:1;aspect-ratio:4/3}
+.slide.mix4 .cell:nth-child(3){grid-column:3;grid-row:1;aspect-ratio:4/3}
+.slide.mix4 .cell:nth-child(4){grid-column:2/4;grid-row:2}
+.slide.mix4 .textcol{display:none}}

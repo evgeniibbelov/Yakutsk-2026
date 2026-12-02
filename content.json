@@ -501,6 +501,18 @@
      "cls": "quadfull",
      "title": "",
      "text2": ""
+    },
+    {
+     "ids": [
+      138,
+      137,
+      140,
+      143
+     ],
+     "anchor": 137,
+     "cls": "mix4",
+     "title": "",
+     "text2": ""
     }
    ],
    "skipCollage": true
