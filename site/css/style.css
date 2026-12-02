@@ -123,3 +123,15 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.texttop .infobox p:nth-child(4){grid-column:3;grid-row:1}
 .slide.texttop .infobox p{font-size:clamp(12px,1.05vw,16px);line-height:1.42;margin:0 0 .5em}}
 @media (min-aspect-ratio:1/1){.slide.texttop .infobox.empty{display:flex;padding:.8vh 1vw}}
+/* слайд 17: справа фото с людьми на всю высоту, слева бокс сверху и карта снизу (ar карты 1.688 задан в CSS) */
+@media (min-aspect-ratio:1/1){
+.slide.split17 .daybody{top:12vh;bottom:8vh;grid-template-columns:minmax(0,1fr) min(82vh,50vw);grid-template-rows:minmax(0,1fr) auto;gap:1.5vh 1.5vw}
+.slide.split17 .collage{display:contents}
+.slide.split17 .cell{position:relative;background:transparent;box-shadow:none;min-width:0;min-height:0;overflow:visible}
+.slide.split17 .cell img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;border-radius:6px}
+.slide.split17 .cell:nth-child(1){grid-column:1;grid-row:2;aspect-ratio:1.688}
+.slide.split17 .cell:nth-child(1) img{object-position:left bottom}
+.slide.split17 .cell:nth-child(2){grid-column:2;grid-row:1/3}
+.slide.split17 .cell:nth-child(2) img{object-position:right center}
+.slide.split17 .textcol{grid-column:1;grid-row:1}
+.slide.split17 .infobox,.slide.split17 .infobox.empty{flex:1 1 auto}}
