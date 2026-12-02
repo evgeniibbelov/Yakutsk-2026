@@ -496,3 +496,12 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.photo .dayhead{z-index:2}
 @media (min-aspect-ratio:1/1){.slide.row3 .textcol{flex-direction:row;gap:.8vw}.slide.row3 .infobox{min-width:0;overflow:hidden}.slide.row3 .infobox p{margin-bottom:.3em;line-height:1.3}}
 @media (min-aspect-ratio:1/1){.slide.row3top2 .cell{aspect-ratio:25/29}.slide.row3top2 .cell img{object-position:center bottom}}
+/* одно горизонтальное фото 4:3 на всю высоту слева, бокс справа */
+@media (min-aspect-ratio:1/1){
+.slide.solo43 .daybody{top:11vh;bottom:6.5vh;left:1vw;right:1vw;grid-template-columns:minmax(0,98.8vh) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:1vw}
+.slide.solo43 .collage{display:contents}
+.slide.solo43 .cell{position:relative;background:transparent;box-shadow:none;min-width:0;min-height:0;overflow:hidden;border-radius:6px}
+.slide.solo43 .cell img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.slide.solo43 .textcol{grid-column:2;grid-row:1}
+.slide.solo43 .infobox{flex:1 1 0;min-height:0;padding:.6vh .7vw}
+.slide.solo43 .infobox p{line-height:1.3}}
