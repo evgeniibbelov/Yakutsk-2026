@@ -175,3 +175,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.r20 .cell:nth-child(3) img{object-position:left top}
 .slide.r20 .textcol{grid-column:1/3;grid-row:2;margin-left:calc((81vh - var(--h1) - 1vh)*.75 + 1vw)}
 .slide.r20 .infobox,.slide.r20 .infobox.empty{flex:1 1 auto}}
+@media (min-aspect-ratio:1/1){.slide.r20n .textcol{margin-left:0}}
