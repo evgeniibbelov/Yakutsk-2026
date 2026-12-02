@@ -115,6 +115,6 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.texttop .daybody{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:1.5vh}
 .slide.texttop .textcol{order:-1}
 .slide.texttop .infobox{flex:0 0 auto;overflow:visible}
-.slide.texttop .daybody{top:11vh;bottom:8vh}
+.slide.texttop .daybody{top:12vh;bottom:8vh}
 .slide.texttop .infobox{column-count:3;column-gap:1.6vw}
 .slide.texttop .infobox p{font-size:clamp(12px,1.05vw,16px);line-height:1.42;margin:0 0 .5em}}
