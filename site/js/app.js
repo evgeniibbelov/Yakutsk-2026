@@ -45,7 +45,7 @@ slides.forEach((s,i)=>{
 });
 function fit(){document.querySelectorAll('.textcol,.belowrow').forEach(tc=>{
   if(tc.closest('.split18'))return;
-  if(tc.closest('.mixbt2')){const ib=[...tc.querySelectorAll('.infobox')];ib.forEach((b,i)=>b.style.flex=(i?'2':'3')+' 1 0');
+  if(tc.closest('.mixbt2')){const ib=[...tc.querySelectorAll('.infobox')];ib.forEach((b,i)=>b.style.flex=(i?'9':'11')+' 1 0');
     let lo=8,hi=34;for(let i=0;i<10;i++){const m=(lo+hi)/2;ib.forEach(b=>b.style.setProperty('--f',m+'px'));ib.every(b=>b.scrollHeight<=b.clientHeight+1&&b.scrollWidth<=b.clientWidth+1)?lo=m:hi=m}
     ib.forEach(b=>b.style.setProperty('--f',(lo-.2)+'px'));return}
   if(tc.closest('.row4,.top20,.fit2,.pp2,.pp3,.big2,.horse4,.grid22,.duobox,.big3b,.pbox2,.duo43,.pbox3,.pp2v,.pp5,.row3,.solo43,.p4box,.p3x,.lsl3t,.solobt,.mixbt')){const _ib=[...tc.querySelectorAll('.infobox')];
