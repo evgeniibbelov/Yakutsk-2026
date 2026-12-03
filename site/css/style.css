@@ -758,3 +758,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.mixbt .cell:nth-child(3){grid-column:3;grid-row:1}
 .slide.mixbt .textcol{grid-column:1/4;grid-row:2}
 .slide.mixbt .infobox{flex:1 1 0;min-height:0;padding:.5vh .7vw}}
+@media (min-aspect-ratio:1/1){.slide.solobt3 .cell img{object-fit:cover;object-position:center 65%}.slide.solobt3 .daybody{grid-template-rows:minmax(0,1fr) 13vh}.slide.solobt3 .infobox:nth-child(1){flex:1 1 0!important}}
