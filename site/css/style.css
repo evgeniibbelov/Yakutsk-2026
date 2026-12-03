@@ -743,3 +743,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.p1l3 .textcol{display:none}}
 @media (min-aspect-ratio:1/1){.slide.pbox3t .cell img{object-position:center 85%}}
 @media (min-aspect-ratio:1/1){.slide.pbox3t .daybody{grid-template-columns:750fr 1333fr;grid-template-rows:68vh minmax(0,1fr)}.slide.pbox3t .cell img{object-position:center 80%}}
+@media (min-aspect-ratio:1/1){.slide.duofull .cell:nth-child(1) img{object-position:center 58%}.slide.duofull .cell:nth-child(2) img{object-position:center 55%}}
