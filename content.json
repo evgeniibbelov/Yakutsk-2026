@@ -644,6 +644,17 @@
      "cls": "row3full",
      "title": "",
      "text2": ""
+    },
+    {
+     "ids": [
+      183,
+      185,
+      187
+     ],
+     "anchor": 183,
+     "cls": "lsl2pr",
+     "title": "",
+     "text2": ""
     }
    ],
    "skipCollage": true
