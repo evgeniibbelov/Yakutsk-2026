@@ -21,7 +21,7 @@ T.days.forEach(d=>{
     if(collageSet.has(p.id))return;
     const emit=g=>{
       if(g.mosaic){slides.push({cls:'mosaic',ids:g.ids,html:`<div class="mdate">${esc(d.label)}</div><div class="mgrid">${g.ids.map(id=>`<img data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}" src="${P(id)}" alt="">`).join('')}</div>`});return;}
-      slides.push({after:g.after,cls:'day group '+(g.layout||'')+(g.cls?' '+g.cls:''),ids:g.ids,html:`<header class="dayhead"><span class="label">${esc(d.label)}</span>${g.title?`<h2>${esc(g.title)}</h2>`:''}</header>
+      slides.push({after:g.after,cls:'day group '+(g.layout||'')+(g.cls?' '+g.cls:''),ids:g.ids,html:`<header class="dayhead"><span class="label">${esc(d.label)}</span>${(g.title||(g.ids.includes(d.startId)?d.title:''))?`<h2>${esc(g.title||d.title)}</h2>`:''}</header>
       <div class="daybody"><div class="collage n${g.ids.length+(g.extra||[]).length} ${g.layout||''}">${g.ids.map(id=>`<div class="cell${(g.contain||[]).includes(id)?' contain':''}"${g.layout==='fit'?` data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}"`:''}><img src="${P(id)}" alt=""></div>`).join('')}${(g.extra||[]).map(x=>`<div class="cell" data-ar="${x.ar}"><img src="${x.src}${V}" alt=""></div>`).join('')}</div>
       <div class="textcol">
       ${(g.text||g.text2===undefined)?`<div class="daytext${g.text?'':' empty'}">${g.text?g.text.split(/\n+/).map(t=>`<p>${esc(t)}</p>`).join(''):'<p>Здесь будет текст</p>'}</div>`:''}
@@ -33,7 +33,7 @@ T.days.forEach(d=>{
     groups.filter(g=>!done.has(g)&&(g.anchor??g.ids[0])===p.id).forEach(g=>{done.add(g);emit(g)});
     if(grouped.has(p.id))return;
     slides.push({cls:'photo'+(p.caption?' has-cap':''),bg:P(p.id),id:p.id,day:d.label,
-    html:`<img class="main" src="${P(p.id)}" loading="lazy" alt="">${p.caption?`<div class="caption">${esc(p.caption)}</div>`:''}<header class="dayhead"><span class="label">${esc(d.label)}</span></header>`});
+    html:`<img class="main" src="${P(p.id)}" loading="lazy" alt="">${p.caption?`<div class="caption">${esc(p.caption)}</div>`:''}<header class="dayhead"><span class="label">${esc(d.label)}</span>${p.id===d.startId?`<h2>${esc(d.title)}</h2>`:''}</header>`});
   });
 });
 slides.filter(s=>s.after!==undefined).forEach(s=>{const i=slides.indexOf(s);slides.splice(i,1);

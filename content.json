@@ -857,12 +857,14 @@
      "text2": "Здесь будет текст"
     }
    ],
-   "skipCollage": true
+   "skipCollage": true,
+   "startId": 130
   },
   "2026-08-07": {
    "title": "День 4",
    "text": "",
-   "skipCollage": true
+   "skipCollage": true,
+   "startId": 237
   },
   "2026-08-08": {
    "title": "День 5",
