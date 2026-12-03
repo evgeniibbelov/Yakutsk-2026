@@ -442,9 +442,20 @@
      "ids": [],
      "anchor": 78,
      "after": 70,
-     "cls": "textonly",
+     "cls": "maps2",
      "title": "",
-     "text2": " "
+     "text2": " ",
+     "layout": "row2",
+     "extra": [
+      {
+       "src": "photos/map_lena.webp",
+       "ar": 1.9056
+      },
+      {
+       "src": "photos/map_bulg.webp",
+       "ar": 1.9586
+      }
+     ]
     }
    ]
   },

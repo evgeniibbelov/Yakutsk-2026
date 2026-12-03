@@ -780,3 +780,5 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.solobt7 .cell img{object-fit:contain;object-position:center}.slide.solobt7 .daybody{grid-template-rows:minmax(0,1fr) 9vh}.slide.solobt7 .infobox:nth-child(1){flex:1 1 0!important}}
 /* 8 августа, карта: на всю высоту слева, бокс для текста справа */
 @media (min-aspect-ratio:1/1){.slide.mapr .daybody{grid-template-columns:minmax(0,min(calc(102.5vh + 10px),74vw)) minmax(0,1fr)}.slide.mapr .collage.row2{grid-template-columns:minmax(0,1fr)}.slide.mapr .cell img{object-fit:contain}}
+/* две карты друг под другом на всю высоту слева, бокс для текста справа */
+@media (min-aspect-ratio:1/1){.slide.maps2 .daybody{grid-template-columns:minmax(0,min(calc(76vh + 4px),74vw)) minmax(0,1fr)}.slide.maps2 .collage.row2{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:1vh}.slide.maps2 .cell img{object-fit:contain;object-position:left center}}
