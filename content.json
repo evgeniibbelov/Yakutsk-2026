@@ -1176,7 +1176,19 @@
    "title": "День 5",
    "text": "",
    "skipCollage": true,
-   "startId": 328
+   "startId": 328,
+   "groups": [
+    {
+     "ids": [
+      328,
+      329
+     ],
+     "anchor": 328,
+     "layout": "row2",
+     "title": "",
+     "text2": " "
+    }
+   ]
   },
   "2026-08-09": {
    "title": "День 6",
