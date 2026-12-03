@@ -712,7 +712,8 @@
      "anchor": 196,
      "cls": "row3full signr",
      "title": "",
-     "text2": ""
+     "text2": "",
+     "after": 190
     }
    ],
    "skipCollage": true
