@@ -712,3 +712,11 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){}
 @media (min-aspect-ratio:1/1){.slide.solobt .infobox:nth-child(1){flex:0 0 17%!important}.slide.solobt .infobox:nth-child(2){flex:1 1 0!important}}
 @media (min-aspect-ratio:1/1){.slide.solobt .infobox{padding:.35vh .6vw}.slide.solobt .infobox p{margin-bottom:.12em;line-height:1.14}.slide.solobt .infobox:nth-child(1){flex:0 0 14%!important}}
+@media (min-aspect-ratio:1/1){
+.slide.lp2 .daybody{top:11vh;bottom:6.5vh;left:1vw;right:1vw;grid-template-columns:minmax(0,1fr) 61.9vh;grid-template-rows:minmax(0,1fr);gap:1vw}
+.slide.lp2 .collage{display:contents}
+.slide.lp2 .cell{position:relative;background:transparent;box-shadow:none;min-width:0;min-height:0;overflow:hidden;border-radius:6px}
+.slide.lp2 .cell img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.slide.lp2 .cell:nth-child(1){grid-column:1;grid-row:1}
+.slide.lp2 .cell:nth-child(2){grid-column:2;grid-row:1}
+.slide.lp2 .textcol{display:none}}
