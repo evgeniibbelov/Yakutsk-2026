@@ -631,6 +631,6 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.quadlow .cell img{object-position:center 88%}}
 @media (min-aspect-ratio:1/1){.slide.lslbot .cell:nth-child(-n+2) img{object-position:center 90%}}
 @media (min-aspect-ratio:1/1){
-.slide.lsl3t .daybody{grid-template-columns:55vh 50vh minmax(0,1fr)}
+.slide.lsl3t .daybody{grid-template-columns:61vh 61vh minmax(0,1fr)}
 .slide.lsl3t .textcol{display:flex;grid-column:3;grid-row:1/3}
 .slide.lsl3t .infobox{flex:1 1 0;min-height:0;padding:.5vh .7vw}}
