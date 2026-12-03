@@ -665,3 +665,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.pp2bt .infobox{flex:1 1 0;min-height:0;padding:.5vh .7vw}}
 @media (min-aspect-ratio:1/1){.slide.r3t52 .daybody{grid-template-rows:52vh minmax(0,1fr)}.slide.r3t52 .cell{aspect-ratio:auto}}
 @media (min-aspect-ratio:1/1){.slide.r3t52 .infobox:nth-child(1){flex:0 0 22%!important}.slide.r3t52 .infobox:nth-child(2){flex:1.6 1 0!important}.slide.r3t52 .infobox:nth-child(3){flex:1 1 0!important}}
+@media (min-aspect-ratio:1/1){.slide.sofull246 .cell img{object-position:center 82%}}
