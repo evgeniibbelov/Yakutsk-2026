@@ -593,6 +593,18 @@
      "cls": "row3full",
      "title": "",
      "text2": ""
+    },
+    {
+     "ids": [
+      174,
+      172,
+      173
+     ],
+     "anchor": 172,
+     "cls": "p3x",
+     "title": "",
+     "text2": "",
+     "ph": "Здесь будет текст"
     }
    ],
    "skipCollage": true
