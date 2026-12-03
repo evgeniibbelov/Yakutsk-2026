@@ -633,6 +633,17 @@
      "cls": "solofull",
      "title": "",
      "text2": ""
+    },
+    {
+     "ids": [
+      182,
+      181,
+      186
+     ],
+     "anchor": 181,
+     "cls": "row3full",
+     "title": "",
+     "text2": ""
     }
    ],
    "skipCollage": true
