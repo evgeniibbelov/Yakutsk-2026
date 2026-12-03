@@ -768,3 +768,5 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.mixbt2 .textcol{flex-direction:row;gap:.8vw}.slide.mixbt2 .infobox{min-width:0;overflow:hidden;padding:.4vh .6vw}.slide.mixbt2 .infobox p{margin-bottom:.2em}}
 /* 8 августа, пенетанг: фото выше (70vh), у горизонтального обрезается левая часть (вода), справа люди целы */
 @media (min-aspect-ratio:1/1){.slide.mixbt2r .daybody{grid-template-rows:70vh minmax(0,1fr)}.slide.mixbt2r .cell:nth-child(3) img{object-position:right center}}
+/* 8 августа: два вертикальных фото разной пропорции (327 уже, 330 шире) в ряд на всю высоту; 327 слева */
+@media (min-aspect-ratio:1/1){.slide.row2ar .daybody{grid-template-columns:minmax(0,min(calc(105vh + 10px),74vw)) minmax(0,1fr)}.slide.row2ar .collage.row2{grid-template-columns:5625fr 7500fr}.slide.row2ar .cell:last-child{order:-1}}
