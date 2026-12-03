@@ -907,6 +907,16 @@
      "cls": "solofull sofull246",
      "title": "",
      "text2": ""
+    },
+    {
+     "ids": [
+      250,
+      248
+     ],
+     "anchor": 248,
+     "cls": "pl2",
+     "title": "",
+     "text2": "Здесь будет текст"
     }
    ]
   },
