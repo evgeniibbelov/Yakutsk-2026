@@ -711,3 +711,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.solobt .textcol{flex-direction:row;gap:.8vw}.slide.solobt .infobox{min-width:0;overflow:hidden}}
 @media (min-aspect-ratio:1/1){}
 @media (min-aspect-ratio:1/1){.slide.solobt .infobox:nth-child(1){flex:0 0 17%!important}.slide.solobt .infobox:nth-child(2){flex:1 1 0!important}}
+@media (min-aspect-ratio:1/1){.slide.solobt .infobox{padding:.35vh .6vw}.slide.solobt .infobox p{margin-bottom:.12em;line-height:1.14}.slide.solobt .infobox:nth-child(1){flex:0 0 14%!important}}
