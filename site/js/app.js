@@ -52,6 +52,7 @@ function fit(){document.querySelectorAll('.textcol,.belowrow').forEach(tc=>{
       const w=_ib.map((ib,i)=>em[i]?(mixed?380:1000):Math.max(200,ib.textContent.length));
       for(let k=0;k<((nE>0&&!mixed)?0:8);k++){_ib.forEach((ib,i)=>ib.style.flex=w[i]+' 1 0');const idx=_ib.map((_,i)=>i).filter(i=>!em[i]),f=idx.map(i=>fitOne(_ib[i])),mean=f.reduce((a,b)=>a+b)/f.length;idx.forEach((i,j)=>w[i]*=Math.pow(mean/f[j],1.2))}
       _ib.forEach((ib,i)=>ib.style.flex=w[i]+' 1 0')}
+    if(tc.closest('.p4box')&&_ib.length===2){_ib[0].style.flex='36 1 0';_ib[1].style.flex='64 1 0';const m=Math.min(..._ib.map(fitOne));_ib.forEach(ib=>ib.style.setProperty('--f',(m-.2)+'px'));return}
     _ib.forEach(fitOne);return}
   if(matchMedia('(max-aspect-ratio:1/1)').matches){tc.style.removeProperty('--f');return}
   const ibs=[...tc.querySelectorAll('.infobox')];
