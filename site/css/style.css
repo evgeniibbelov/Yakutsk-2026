@@ -770,3 +770,5 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.mixbt2r .daybody{grid-template-rows:70vh minmax(0,1fr)}.slide.mixbt2r .cell:nth-child(3) img{object-position:right center}}
 /* 8 августа: два вертикальных фото разной пропорции (327 уже, 330 шире) в ряд на всю высоту; 327 слева */
 @media (min-aspect-ratio:1/1){.slide.row2ar .daybody{grid-template-columns:minmax(0,min(calc(105vh + 10px),74vw)) minmax(0,1fr)}.slide.row2ar .collage.row2{grid-template-columns:5625fr 7500fr}.slide.row2ar .cell:last-child{order:-1}}
+/* 8 августа: два горизонтальных + один вертикальный в ряд, текст внизу */
+@media (min-aspect-ratio:1/1){.slide.mixbt2l .daybody{grid-template-columns:133fr 133fr 75fr;grid-template-rows:62vh minmax(0,1fr)}}
