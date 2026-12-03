@@ -32,12 +32,12 @@ T.days.forEach(d=>{
     };
     groups.filter(g=>!done.has(g)&&(g.anchor??g.ids[0])===p.id).forEach(g=>{done.add(g);emit(g)});
     if(grouped.has(p.id))return;
-    slides.push({cls:'photo'+(p.caption?' has-cap':'')+((d.full||[]).includes(p.id)?' full':''),bg:P(p.id),id:p.id,day:d.label,
+    slides.push({after:(d.moves||{})[p.id],cls:'photo'+(p.caption?' has-cap':'')+((d.full||[]).includes(p.id)?' full':''),bg:P(p.id),id:p.id,day:d.label,
     html:`<img class="main" src="${P(p.id)}" loading="lazy" alt="">${p.caption?`<div class="caption">${esc(p.caption)}</div>`:''}<header class="dayhead"><span class="label">${esc(d.label)}</span>${p.id===d.startId?`<h2>${esc(d.title)}</h2>`:''}</header>`});
   });
 });
 slides.filter(s=>s.after!==undefined).forEach(s=>{const i=slides.indexOf(s);slides.splice(i,1);
-  const j=slides.findIndex(t=>t!==s&&t.ids&&t.ids.includes(s.after));slides.splice(j<0?i:j+1,0,s)});
+  const j=slides.findIndex(t=>t!==s&&(t.ids&&t.ids.includes(s.after))||t.id===s.after);slides.splice(j<0?i:j+1,0,s)});
 slides.forEach((s,i)=>{
   const el=document.createElement('section');el.className='slide '+s.cls;
   el.innerHTML=(s.bg?`<div class="bg" style="background-image:url('${s.bg}')"></div>`:'')+s.html;
