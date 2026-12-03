@@ -1253,7 +1253,7 @@
      "ids": [],
      "anchor": 333,
      "after": 336,
-     "cls": "solobt solobt7",
+     "cls": "mapr",
      "title": "",
      "extra": [
       {
@@ -1261,7 +1261,8 @@
        "ar": 1.3136
       }
      ],
-     "text2": " "
+     "text2": " ",
+     "layout": "row2"
     }
    ]
   },
