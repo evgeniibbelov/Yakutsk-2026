@@ -708,3 +708,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.solobt .cell img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center 75%}
 .slide.solobt .textcol{grid-column:1;grid-row:2}
 .slide.solobt .infobox{flex:1 1 0;min-height:0;padding:.5vh .7vw}}
+@media (min-aspect-ratio:1/1){.slide.solobt .textcol{flex-direction:row;gap:.8vw}.slide.solobt .infobox{min-width:0;overflow:hidden}.slide.solobt .infobox:nth-child(2){flex:0 0 40%!important}}
