@@ -697,3 +697,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.l1b2 .cell:nth-child(2){grid-column:2;grid-row:1}
 .slide.l1b2 .cell:nth-child(3){grid-column:2;grid-row:2}
 .slide.l1b2 .textcol{display:none}}
+@media (min-aspect-ratio:1/1){.slide.r3b88 .infobox:nth-child(2){flex:0 0 26%!important}}
