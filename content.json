@@ -787,6 +787,18 @@
      "cls": "lsl2pr lslbot lsl3t",
      "title": "",
      "text2": "Здесь будет текст"
+    },
+    {
+     "ids": [
+      216,
+      218,
+      219,
+      220
+     ],
+     "anchor": 216,
+     "cls": "quadfull quadriv2",
+     "title": "",
+     "text2": ""
     }
    ],
    "skipCollage": true
