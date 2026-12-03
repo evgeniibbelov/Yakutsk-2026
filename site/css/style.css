@@ -678,3 +678,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.big1s2 .textcol{grid-column:2;grid-row:3}
 .slide.big1s2 .infobox{flex:1 1 0;min-height:0;padding:.5vh .7vw}}
 @media (min-aspect-ratio:1/1){.slide.big1s2 .cell:nth-child(2){aspect-ratio:2.2/1}.slide.big1s2 .cell:nth-child(3){aspect-ratio:1.9/1}.slide.big1s2 .cell:nth-child(2) img{object-position:center 70%}.slide.big1s2 .cell:nth-child(3) img{object-position:center 60%}}
+@media (min-aspect-ratio:1/1){.slide.big1s2 .cell:nth-child(2){aspect-ratio:2.75/1}.slide.big1s2 .cell:nth-child(2) img{object-position:center 100%}}
