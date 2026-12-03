@@ -690,6 +690,18 @@
      "cls": "row3full",
      "title": "",
      "text2": ""
+    },
+    {
+     "ids": [
+      191,
+      195,
+      198,
+      202
+     ],
+     "anchor": 191,
+     "cls": "quadfull quadriver",
+     "title": "",
+     "text2": ""
     }
    ],
    "skipCollage": true
