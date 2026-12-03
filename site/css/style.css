@@ -700,3 +700,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.r3m88 .daybody{grid-template-rows:52vh minmax(0,1fr)}.slide.r3m88 .cell{aspect-ratio:auto}}
 
 @media (min-aspect-ratio:1/1){.slide.r3m88 .infobox:nth-child(1){flex:0 0 30%!important}.slide.r3m88 .infobox:nth-child(2){flex:1.7 1 0!important}.slide.r3m88 .infobox:nth-child(3){flex:0.85 1 0!important}}@media (min-aspect-ratio:1/1){.slide.sofull276 .cell img{object-position:center 75%}}
+@media (min-aspect-ratio:1/1){.slide.quadsand .cell img{object-position:center 80%}}

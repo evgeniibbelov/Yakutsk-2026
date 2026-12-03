@@ -1005,6 +1005,18 @@
      "cls": "solofull sofull276",
      "title": "",
      "text2": ""
+    },
+    {
+     "ids": [
+      272,
+      273,
+      274,
+      278
+     ],
+     "anchor": 272,
+     "cls": "quadfull quadsand",
+     "title": "",
+     "text2": ""
     }
    ]
   },
