@@ -32,7 +32,7 @@ T.days.forEach(d=>{
     };
     groups.filter(g=>!done.has(g)&&(g.anchor??g.ids[0])===p.id).forEach(g=>{done.add(g);emit(g)});
     if(grouped.has(p.id))return;
-    slides.push({cls:'photo'+(p.caption?' has-cap':''),bg:P(p.id),id:p.id,day:d.label,
+    slides.push({cls:'photo'+(p.caption?' has-cap':'')+((d.full||[]).includes(p.id)?' full':''),bg:P(p.id),id:p.id,day:d.label,
     html:`<img class="main" src="${P(p.id)}" loading="lazy" alt="">${p.caption?`<div class="caption">${esc(p.caption)}</div>`:''}<header class="dayhead"><span class="label">${esc(d.label)}</span>${p.id===d.startId?`<h2>${esc(d.title)}</h2>`:''}</header>`});
   });
 });
