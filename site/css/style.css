@@ -701,3 +701,10 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 
 @media (min-aspect-ratio:1/1){.slide.r3m88 .infobox:nth-child(1){flex:0 0 30%!important}.slide.r3m88 .infobox:nth-child(2){flex:1.7 1 0!important}.slide.r3m88 .infobox:nth-child(3){flex:0.85 1 0!important}}@media (min-aspect-ratio:1/1){.slide.sofull276 .cell img{object-position:center 75%}}
 @media (min-aspect-ratio:1/1){.slide.quadsand .cell img{object-position:center 80%}}
+@media (min-aspect-ratio:1/1){
+.slide.solobt .daybody{top:11vh;bottom:6.5vh;left:1vw;right:1vw;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 14vh;gap:1vh}
+.slide.solobt .collage{display:contents}
+.slide.solobt .cell{position:relative;background:transparent;box-shadow:none;min-width:0;min-height:0;overflow:hidden;border-radius:6px;grid-column:1;grid-row:1}
+.slide.solobt .cell img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center 75%}
+.slide.solobt .textcol{grid-column:1;grid-row:2}
+.slide.solobt .infobox{flex:1 1 0;min-height:0;padding:.5vh .7vw}}

@@ -1001,10 +1001,10 @@
      "ids": [
       276
      ],
-     "anchor": 276,
-     "cls": "solofull sofull276",
+     "cls": "solobt",
      "title": "",
-     "text2": ""
+     "text2": "Здесь будет текст",
+     "after": 269
     },
     {
      "ids": [
