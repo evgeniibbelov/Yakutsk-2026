@@ -1248,6 +1248,20 @@
      "cls": "solobt solobt5",
      "title": "",
      "text2": " "
+    },
+    {
+     "ids": [],
+     "anchor": 333,
+     "after": 333,
+     "cls": "solobt solobt7",
+     "title": "",
+     "extra": [
+      {
+       "src": "photos/map_tukulan.webp",
+       "ar": 1.3136
+      }
+     ],
+     "text2": " "
     }
    ]
   },

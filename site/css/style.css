@@ -776,3 +776,5 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.solobt5 .cell img{object-position:center bottom}.slide.solobt5 .daybody{grid-template-rows:minmax(0,1fr) 7vh}.slide.solobt5 .infobox:nth-child(1){flex:1 1 0!important}}
 /* 7 августа, тукулан: фото подрезано снизу, боксы выше (25vh) */
 @media (min-aspect-ratio:1/1){.slide.solobt6 .cell img{object-position:center 62%}.slide.solobt6 .daybody{grid-template-rows:minmax(0,1fr) 25vh}}
+/* 8 августа: карта на весь слайд (целиком, без обрезки), снизу небольшой бокс */
+@media (min-aspect-ratio:1/1){.slide.solobt7 .cell img{object-fit:contain;object-position:center}.slide.solobt7 .daybody{grid-template-rows:minmax(0,1fr) 9vh}.slide.solobt7 .infobox:nth-child(1){flex:1 1 0!important}}
