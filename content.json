@@ -613,6 +613,17 @@
      "cls": "solofull",
      "title": "",
      "text2": ""
+    },
+    {
+     "ids": [
+      177,
+      176,
+      179
+     ],
+     "anchor": 176,
+     "cls": "pp3",
+     "title": "",
+     "text2": "Здесь будет текст"
     }
    ],
    "skipCollage": true
