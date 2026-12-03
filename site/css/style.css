@@ -744,5 +744,5 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.pbox3t .cell img{object-position:center 85%}}
 @media (min-aspect-ratio:1/1){.slide.pbox3t .daybody{grid-template-columns:750fr 1333fr;grid-template-rows:68vh minmax(0,1fr)}.slide.pbox3t .cell img{object-position:center 80%}}
 @media (min-aspect-ratio:1/1){.slide.duofull .cell:nth-child(1) img{object-position:center 58%}.slide.duofull .cell:nth-child(2) img{object-position:center 55%}}
-@media (min-aspect-ratio:1/1){.slide.pp3n .daybody{grid-template-columns:minmax(0,1fr) 44vh 44vh}.slide.pp3n .cell:nth-child(1){aspect-ratio:1.9/1!important;width:100%}.slide.pp3n .cell:nth-child(1) img{object-fit:cover;object-position:center}}
+@media (min-aspect-ratio:1/1){.slide.pp3n .daybody{grid-template-columns:minmax(0,1fr) 44vh 44vh}.slide.pp3n .cell:nth-child(1){aspect-ratio:4/3!important;width:100%}.slide.pp3n .cell:nth-child(1) img{object-fit:cover;object-position:center}}
 @media (min-aspect-ratio:1/1){.slide.pp3n .cell:nth-child(n+2) img{object-fit:cover;object-position:center}}
