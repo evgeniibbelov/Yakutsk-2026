@@ -798,7 +798,8 @@
      "anchor": 216,
      "cls": "quadfull quadriv2",
      "title": "",
-     "text2": ""
+     "text2": "",
+     "after": 211
     }
    ],
    "skipCollage": true
