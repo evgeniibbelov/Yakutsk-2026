@@ -1040,6 +1040,18 @@
      "cls": "r4full",
      "title": "",
      "text2": ""
+    },
+    {
+     "ids": [
+      288,
+      289,
+      290,
+      292
+     ],
+     "anchor": 288,
+     "cls": "quadfull quadsand2",
+     "title": "",
+     "text2": ""
     }
    ]
   },
