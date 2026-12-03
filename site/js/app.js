@@ -51,7 +51,8 @@ function fit(){document.querySelectorAll('.textcol,.belowrow').forEach(tc=>{
       const em=_ib.map(ib=>ib.classList.contains('empty')),nE=em.filter(Boolean).length,mixed=nE>0&&nE<_ib.length-0&&_ib.length-nE>=2;
       const w=_ib.map((ib,i)=>em[i]?(mixed?380:1000):Math.max(200,ib.textContent.length));
       for(let k=0;k<((nE>0&&!mixed)?0:8);k++){_ib.forEach((ib,i)=>ib.style.flex=w[i]+' 1 0');const idx=_ib.map((_,i)=>i).filter(i=>!em[i]),f=idx.map(i=>fitOne(_ib[i])),mean=f.reduce((a,b)=>a+b)/f.length;idx.forEach((i,j)=>w[i]*=Math.pow(mean/f[j],1.2))}
-      _ib.forEach((ib,i)=>ib.style.flex=w[i]+' 1 0')}
+      _ib.forEach((ib,i)=>ib.style.flex=w[i]+' 1 0');_ib.forEach((ib,i)=>{if(!em[i])fitOne(ib)});
+      if(tc.closest('.lsl3t')&&_ib.length===2){const [a,b]=_ib;a.style.flex='0 0 auto';a.style.height='auto';const h=a.offsetHeight;a.style.height='';a.style.flex='0 0 '+(h+6)+'px';b.style.flex='1 1 0';fitOne(b)}}
     if(tc.closest('.p4box')){const m=Math.min(..._ib.map(fitOne));_ib.forEach(ib=>ib.style.setProperty('--f',(m-.2)+'px'));return}
     _ib.forEach(fitOne);return}
   if(matchMedia('(max-aspect-ratio:1/1)').matches){tc.style.removeProperty('--f');return}
