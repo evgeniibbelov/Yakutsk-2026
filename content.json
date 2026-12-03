@@ -667,6 +667,17 @@
      "cls": "solofull",
      "title": "",
      "text2": ""
+    },
+    {
+     "ids": [
+      188,
+      189,
+      190
+     ],
+     "anchor": 188,
+     "cls": "row3 row3top2",
+     "title": "",
+     "text2": "Здесь будет текст"
     }
    ],
    "skipCollage": true
