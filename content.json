@@ -702,6 +702,17 @@
      "cls": "quadfull quadriver",
      "title": "",
      "text2": ""
+    },
+    {
+     "ids": [
+      196,
+      199,
+      200
+     ],
+     "anchor": 196,
+     "cls": "row3full signr",
+     "title": "",
+     "text2": ""
     }
    ],
    "skipCollage": true
