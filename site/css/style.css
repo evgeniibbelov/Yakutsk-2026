@@ -766,3 +766,5 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.photo.full .dayhead{background:linear-gradient(#0008,transparent);border-bottom:0}
 /* 7 августа, закат: два бокса текста в ряд под фото */
 @media (min-aspect-ratio:1/1){.slide.mixbt2 .textcol{flex-direction:row;gap:.8vw}.slide.mixbt2 .infobox{min-width:0;overflow:hidden;padding:.4vh .6vw}.slide.mixbt2 .infobox p{margin-bottom:.2em}}
+/* 8 августа, пенетанг: фото выше (70vh), у горизонтального обрезается левая часть (вода), справа люди целы */
+@media (min-aspect-ratio:1/1){.slide.mixbt2r .daybody{grid-template-rows:70vh minmax(0,1fr)}.slide.mixbt2r .cell:nth-child(3) img{object-position:right center}}
