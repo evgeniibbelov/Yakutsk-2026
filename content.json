@@ -582,6 +582,17 @@
      "cls": "solofull",
      "title": "",
      "text2": ""
+    },
+    {
+     "ids": [
+      167,
+      170,
+      171
+     ],
+     "anchor": 170,
+     "cls": "row3full",
+     "title": "",
+     "text2": ""
     }
    ],
    "skipCollage": true
