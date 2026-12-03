@@ -864,7 +864,19 @@
    "title": "День 4",
    "text": "",
    "skipCollage": true,
-   "startId": 237
+   "startId": 237,
+   "groups": [
+    {
+     "ids": [
+      237,
+      239
+     ],
+     "anchor": 237,
+     "cls": "pl2",
+     "title": "",
+     "text2": "Здесь будет текст"
+    }
+   ]
   },
   "2026-08-08": {
    "title": "День 5",
