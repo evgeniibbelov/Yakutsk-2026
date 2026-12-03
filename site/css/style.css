@@ -570,7 +570,7 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.p4box .cell:nth-child(3),.slide.p4box .cell:nth-child(4){grid-row:2/4}}
 /* слайд 48: слева два бокса друг над другом, справа длинный бокс */
 @media (min-aspect-ratio:1/1){
-.slide.p4box .textcol{display:grid;grid-template-columns:36fr 64fr;grid-template-rows:38fr 62fr;gap:.8vw}
+.slide.p4box .textcol{display:grid;grid-template-columns:47fr 53fr;grid-template-rows:36fr 64fr;gap:.8vw}
 .slide.p4box .textcol .infobox{flex:none!important;min-width:0;min-height:0;overflow:hidden}
 .slide.p4box .textcol .infobox:nth-child(1){grid-column:1;grid-row:1}
 .slide.p4box .textcol .infobox:nth-child(2){grid-column:2;grid-row:1/3}
