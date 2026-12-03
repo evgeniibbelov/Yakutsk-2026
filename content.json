@@ -752,6 +752,18 @@
      "cls": "solofull sofull207",
      "title": "",
      "text2": ""
+    },
+    {
+     "ids": [
+      208,
+      209,
+      210,
+      211
+     ],
+     "anchor": 208,
+     "cls": "quadfull quadrock",
+     "title": "",
+     "text2": ""
     }
    ],
    "skipCollage": true
