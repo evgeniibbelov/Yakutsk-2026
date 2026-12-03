@@ -709,5 +709,5 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.solobt .textcol{grid-column:1;grid-row:2}
 .slide.solobt .infobox{flex:1 1 0;min-height:0;padding:.5vh .7vw}}
 @media (min-aspect-ratio:1/1){.slide.solobt .textcol{flex-direction:row;gap:.8vw}.slide.solobt .infobox{min-width:0;overflow:hidden}}
-@media (min-aspect-ratio:1/1){.slide.solobt .daybody{grid-template-rows:minmax(0,1fr) 38vh}}
-@media (min-aspect-ratio:1/1){.slide.solobt .infobox:nth-child(1){flex:0 0 14.5%!important}.slide.solobt .infobox:nth-child(2){flex:1 1 0!important}}
+@media (min-aspect-ratio:1/1){}
+@media (min-aspect-ratio:1/1){.slide.solobt .infobox:nth-child(1){flex:0 0 17%!important}.slide.solobt .infobox:nth-child(2){flex:1 1 0!important}}
