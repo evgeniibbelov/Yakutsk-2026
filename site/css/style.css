@@ -772,3 +772,5 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.row2ar .daybody{grid-template-columns:minmax(0,min(calc(95vh + 10px),74vw)) minmax(0,1fr)}.slide.row2ar .collage.row2{grid-template-columns:5625fr 6525fr}.slide.row2ar .cell:first-child img{object-position:left center}.slide.row2ar .cell:last-child{order:-1}}
 /* 8 августа: два горизонтальных + один вертикальный в ряд, текст внизу */
 @media (min-aspect-ratio:1/1){.slide.mixbt2l .daybody{grid-template-columns:133fr 133fr 75fr;grid-template-rows:62vh minmax(0,1fr)}}
+/* 8 августа, лагерь: фото на всю ширину (верх с небом подрезан), под ним очень низкий бокс */
+@media (min-aspect-ratio:1/1){.slide.solobt5 .cell img{object-position:center bottom}.slide.solobt5 .daybody{grid-template-rows:minmax(0,1fr) 7vh}.slide.solobt5 .infobox:nth-child(1){flex:1 1 0!important}}
