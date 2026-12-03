@@ -860,9 +860,16 @@
      "ids": [],
      "anchor": 202,
      "after": 190,
-     "cls": "textonly",
+     "cls": "mapr",
      "title": "",
-     "text2": " "
+     "text2": " ",
+     "layout": "row2",
+     "extra": [
+      {
+       "src": "photos/map_stolby.webp",
+       "ar": 1.3166
+      }
+     ]
     }
    ],
    "skipCollage": true,
