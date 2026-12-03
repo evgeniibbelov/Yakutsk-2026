@@ -776,6 +776,17 @@
      "cls": "quadfull quadlow",
      "title": "",
      "text2": ""
+    },
+    {
+     "ids": [
+      221,
+      223,
+      222
+     ],
+     "anchor": 221,
+     "cls": "lsl2pr lslbot",
+     "title": "",
+     "text2": ""
     }
    ],
    "skipCollage": true

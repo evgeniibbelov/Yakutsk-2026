@@ -629,3 +629,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.sofull207 .cell img{object-position:center 38%}}
 @media (min-aspect-ratio:1/1){.slide.quadrock .cell:nth-child(1) img{object-position:center 72%}.slide.quadrock .cell:nth-child(2) img{object-position:center 58%}.slide.quadrock .cell:nth-child(3) img{object-position:center 50%}.slide.quadrock .cell:nth-child(4) img{object-position:center 35%}}
 @media (min-aspect-ratio:1/1){.slide.quadlow .cell img{object-position:center 88%}}
+@media (min-aspect-ratio:1/1){.slide.lslbot .cell:nth-child(-n+2) img{object-position:center 90%}}
