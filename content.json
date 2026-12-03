@@ -655,6 +655,15 @@
      "cls": "lsl2pr",
      "title": "",
      "text2": ""
+    },
+    {
+     "ids": [
+      184
+     ],
+     "anchor": 184,
+     "cls": "solofull",
+     "title": "",
+     "text2": ""
     }
    ],
    "skipCollage": true
