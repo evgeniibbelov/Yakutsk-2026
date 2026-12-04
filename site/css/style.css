@@ -812,3 +812,5 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.mosaic3 .daybody{grid-template-rows:minmax(0,38fr) minmax(0,62fr)}.slide.mosaic3 .cell:nth-child(3) img{object-position:center 80%}}
 /* слайд с двумя портретами: верх первого кадра не режем (голова) */
 @media (min-aspect-ratio:1/1){.slide.duotop .cell:nth-child(1) img{object-position:center 8%}}
+/* ряд с фото ниже (62vh): подрезан низ, больше места под текст */
+@media (min-aspect-ratio:1/1){.slide.mixbt2t .daybody{grid-template-rows:62vh minmax(0,1fr)}.slide.mixbt2t .cell img{object-position:center top}}
