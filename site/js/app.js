@@ -58,7 +58,7 @@ function fit(){document.querySelectorAll('.textcol,.belowrow,.mtext').forEach(tc
       _ib.forEach((ib,i)=>ib.style.flex=w[i]+' 1 0');_ib.forEach((ib,i)=>{if(!em[i])fitOne(ib)});
       if(tc.closest('.lsl3t')&&_ib.length===2){const [a,b]=_ib;a.style.flex='0 0 auto';a.style.height='auto';const h=a.offsetHeight;a.style.height='';a.style.flex='0 0 '+(h+6)+'px';b.style.flex='1 1 0';fitOne(b)}}
     if(tc.closest('.p4box')){const m=Math.min(..._ib.map(fitOne));_ib.forEach(ib=>ib.style.setProperty('--f',(m-.2)+'px'));return}
-    _ib.forEach(fitOne);return}
+    _ib.forEach(fitOne);if(tc.closest('.l2b'))_ib.forEach(ib=>{const f=parseFloat(ib.style.getPropertyValue('--f'));if(f)ib.style.setProperty('--f',(f*.9)+'px')});return}
   if(matchMedia('(max-aspect-ratio:1/1)').matches){tc.style.removeProperty('--f');return}
   const ibs=[...tc.querySelectorAll('.infobox')];
   const ok=f=>{tc.style.setProperty('--f',f+'px');const dt=tc.querySelector('.daytext');
