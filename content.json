@@ -1679,9 +1679,17 @@
       418
      ],
      "anchor": 418,
-     "cls": "solobt solobt5",
+     "cls": "solobt solobt5 sobt144",
      "title": "",
      "text2": " "
+    },
+    {
+     "ids": [
+      419
+     ],
+     "anchor": 419,
+     "cls": "solofull sofull145",
+     "title": ""
     }
    ]
   },
