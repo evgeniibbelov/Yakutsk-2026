@@ -928,3 +928,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.pt4 .daybody{grid-template-columns:118vh minmax(0,1fr)}.slide.pt4 .cell img{object-position:100% 76%}}
 @media (min-aspect-ratio:1/1){.slide.pt4 .daybody{grid-template-columns:127vh minmax(0,1fr)}.slide.pt4 .cell img{object-position:100% 77%}}
 @media (min-aspect-ratio:1/1){.slide.pt4 .cell img{object-position:100% 70%}}
+@media (min-aspect-ratio:1/1){.slide.l2b.l2d .daybody{grid-template-columns:750fr 648fr}.slide.l2b.l2d .cell:nth-child(1) img{object-position:100% 50%}.slide.l2b.l2d .cell:nth-child(2) img{object-position:15% 50%}}
