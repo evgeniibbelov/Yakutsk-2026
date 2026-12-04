@@ -809,3 +809,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 .slide.photo.fullfit .dayhead{background:linear-gradient(#0008,transparent);border-bottom:0;z-index:2}
 /* три фото: вертикальное слева на всю высоту, два горизонтальных справа друг под другом */
 @media (min-aspect-ratio:1/1){.slide.mosaic3 .cell:nth-child(2){grid-column:2/4;grid-row:1}.slide.mosaic3 .cell:nth-child(3){grid-column:2/4;grid-row:2}.slide.mosaic3 .cell:nth-child(2) img,.slide.mosaic3 .cell:nth-child(3) img{object-position:center 55%}}
+@media (min-aspect-ratio:1/1){.slide.mosaic3 .daybody{grid-template-rows:minmax(0,38fr) minmax(0,62fr)}.slide.mosaic3 .cell:nth-child(3) img{object-position:center 80%}}
