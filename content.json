@@ -2378,6 +2378,20 @@
        "ar": 1.494
       }
      ]
+    },
+    {
+     "ids": [],
+     "anchor": 592,
+     "after": 592,
+     "cls": "solor",
+     "title": "",
+     "extra": [
+      {
+       "src": "photos/map_center.webp",
+       "ar": 1.608
+      }
+     ],
+     "text2": " "
     }
    ]
   },
