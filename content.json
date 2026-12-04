@@ -2748,7 +2748,7 @@
      "ids": [],
      "anchor": 637,
      "after": 30,
-     "cls": "solofull sfit",
+     "cls": "solofull sfit sfx",
      "title": "",
      "extra": [
       {
@@ -2756,7 +2756,8 @@
        "ar": 1.333
       }
      ],
-     "label": "4 августа"
+     "label": "4 августа",
+     "text2": " "
     }
    ]
   }
