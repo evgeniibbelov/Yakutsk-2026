@@ -825,3 +825,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.p4m .daybody{grid-template-rows:minmax(0,1fr) auto 13vh}.slide.p4m .cell:nth-child(3){aspect-ratio:4/3}.slide.p4m .cell:nth-child(3) img{object-position:center}.slide.p4m .cell:nth-child(2) img{object-position:center}}
 @media (min-aspect-ratio:1/1){.slide.mixbt2f .daybody{grid-template-columns:108fr 90fr 72fr}.slide.mixbt2f .cell:nth-child(2) img{object-position:left center}}
 @media (min-aspect-ratio:1/1){.slide.mixbt2f .cell:nth-child(1) img{object-position:right bottom}}
+@media (min-aspect-ratio:1/1){.slide.solobt7 .cell img{object-fit:cover;object-position:center 88%}.slide.solobt7 .daybody{grid-template-rows:minmax(0,1fr) 19vh}.slide.solobt7 .infobox:nth-child(1){flex:1 1 0!important}}
