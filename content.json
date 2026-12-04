@@ -1488,6 +1488,16 @@
      "anchor": 373,
      "cls": "duofull duotop",
      "title": ""
+    },
+    {
+     "ids": [
+      379,
+      377
+     ],
+     "anchor": 377,
+     "cls": "mixbt2 mixbt2p",
+     "title": "",
+     "text2": " "
     }
    ],
    "fullfit": [
