@@ -2192,9 +2192,15 @@
       592
      ],
      "anchor": 592,
-     "cls": "solor",
+     "cls": "solor solor2",
      "title": "",
-     "text2": " "
+     "text2": " ",
+     "extra": [
+      {
+       "src": "photos/map_yakutsk.webp",
+       "ar": 0.606
+      }
+     ]
     },
     {
      "ids": [
