@@ -20,7 +20,7 @@ T.days.forEach(d=>{
   d.photos.forEach(p=>{
     if(collageSet.has(p.id))return;
     const emit=g=>{
-      if(g.mosaic){slides.push({after:g.after,cls:'mosaic',ids:g.ids,html:`<div class="mdate">${esc(d.label)}</div><div class="mgrid"${g.rows?` data-rows="${g.rows.join(',')}"`:''}>${g.ids.map(id=>`<img data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}" src="${P(id)}" alt="">`).join('')}${(g.extra||[]).map(x=>`<img data-ar="${x.ar}" src="${x.src}${V}" alt="">`).join('')}</div>`});return;}
+      if(g.mosaic){slides.push({after:g.after,cls:'mosaic'+(g.mtext!==undefined?' mt':''),ids:g.ids,html:`<div class="mdate">${esc(d.label)}</div><div class="mgrid"${g.rows?` data-rows="${g.rows.join(',')}"`:''}>${g.ids.map(id=>`<img data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}" src="${P(id)}" alt="">`).join('')}${(g.extra||[]).map(x=>`<img data-ar="${x.ar}" src="${x.src}${V}" alt="">`).join('')}</div>${g.mtext!==undefined?`<div class="mtext">${box(g.mtext,'')}</div>`:''}`});return;}
       slides.push({after:g.after,cls:'day group '+(g.layout||'')+(g.cls?' '+g.cls:''),ids:g.ids,html:`<header class="dayhead"><span class="label">${esc(d.label)}</span>${(g.title||(g.ids.includes(d.startId)?d.title:''))?`<h2>${esc(g.title||d.title)}</h2>`:''}</header>
       <div class="daybody"><div class="collage n${g.ids.length+(g.extra||[]).length} ${g.layout||''}">${g.ids.map(id=>`<div class="cell${(g.contain||[]).includes(id)?' contain':''}"${g.layout==='fit'?` data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}"`:''}><img src="${P(id)}" alt=""></div>`).join('')}${(g.extra||[]).map(x=>`<div class="cell" data-ar="${x.ar}"><img src="${x.src}${V}" alt=""></div>`).join('')}</div>
       <div class="textcol">
@@ -43,7 +43,7 @@ slides.forEach((s,i)=>{
   el.innerHTML=(s.bg?`<div class="bg" style="background-image:url('${s.bg}')"></div>`:'')+s.html;
   stage.appendChild(el);s.el=el;
 });
-function fit(){document.querySelectorAll('.textcol,.belowrow').forEach(tc=>{
+function fit(){document.querySelectorAll('.textcol,.belowrow,.mtext').forEach(tc=>{
   if(tc.closest('.split18'))return;
   if(tc.closest('.mixbt2')){const ib=[...tc.querySelectorAll('.infobox')];ib.forEach((b,i)=>b.style.flex=(i?'9':'11')+' 1 0');
     let lo=8,hi=34;for(let i=0;i<10;i++){const m=(lo+hi)/2;ib.forEach(b=>b.style.setProperty('--f',m+'px'));ib.every(b=>b.scrollHeight<=b.clientHeight+1&&b.scrollWidth<=b.clientWidth+1)?lo=m:hi=m}

@@ -795,3 +795,7 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.mapr6 .cell:nth-child(2){aspect-ratio:1.5884}.slide.mapr6 .cell:nth-child(2) img{object-position:center}}
 /* вертикальное + горизонтальное фото рядом, узкий бокс внизу */
 @media (min-aspect-ratio:1/1){.slide.mixbt2p .daybody{grid-template-columns:75fr 133fr;grid-template-rows:72vh minmax(0,1fr)}.slide.mixbt2p .textcol{grid-column:1/3}}
+/* мозаика с узким боксом внизу */
+.slide.mosaic.mt .mgrid{bottom:16vh}
+.slide.mosaic .mtext{position:absolute;left:.8vw;right:.8vw;bottom:6.8vh;height:8.4vh;display:flex;flex-direction:column}
+.slide.mosaic .mtext .infobox{flex:1 1 0;min-height:0;padding:.4vh .7vw}
