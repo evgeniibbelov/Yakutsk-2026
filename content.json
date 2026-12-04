@@ -2740,12 +2740,20 @@
      "ids": [],
      "anchor": 637,
      "after": 637,
-     "cls": "solofull sfit",
+     "cls": "solofull a3",
      "title": "",
      "extra": [
       {
        "src": "photos/639.webp",
        "ar": 0.75
+      },
+      {
+       "src": "photos/airport_aerial.webp",
+       "ar": 1.5
+      },
+      {
+       "src": "photos/airport_front.webp",
+       "ar": 2.079
       }
      ],
      "label": "11 августа"
