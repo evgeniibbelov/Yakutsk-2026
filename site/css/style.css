@@ -793,3 +793,5 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.solofullbleed .daybody{top:0;bottom:0;left:0;right:0}.slide.solofullbleed .cell{border-radius:0}.slide.solofullbleed .dayhead{z-index:2;height:16vh;background:linear-gradient(#000c,#0006 55%,transparent);border-bottom:0}}
 /* слайд 63: вторая картинка (1,59) целиком над боксом */
 @media (min-aspect-ratio:1/1){.slide.mapr6 .cell:nth-child(2){aspect-ratio:1.5884}.slide.mapr6 .cell:nth-child(2) img{object-position:center}}
+/* вертикальное + горизонтальное фото рядом, узкий бокс внизу */
+@media (min-aspect-ratio:1/1){.slide.mixbt2p .daybody{grid-template-columns:75fr 133fr;grid-template-rows:72vh minmax(0,1fr)}.slide.mixbt2p .textcol{grid-column:1/3}}
