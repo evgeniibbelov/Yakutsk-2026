@@ -934,3 +934,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.l2b.l3d .cell:nth-child(2) img,.slide.l2b.l3d .cell:nth-child(3) img{object-position:50% 0%}}
 @media (min-aspect-ratio:1/1){.slide.l2b.l3d .daybody{grid-template-rows:minmax(0,1fr) minmax(0,1fr) 25vh}}
 @media (min-aspect-ratio:1/1){.slide.l2b.l3d .cell:nth-child(1) img{object-position:50% 100%}}
+@media (min-aspect-ratio:1/1){.slide.l2b.l3d .daybody{grid-template-rows:minmax(0,1fr) minmax(0,1fr) 19vh}.slide.l2b.l3d .textcol{flex-direction:row}.slide.l2b.l3d .infobox{flex:1 1 0;min-width:0}}
