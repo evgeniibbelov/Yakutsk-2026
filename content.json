@@ -2186,6 +2186,15 @@
      "anchor": 589,
      "cls": "g3d",
      "title": ""
+    },
+    {
+     "ids": [
+      592
+     ],
+     "anchor": 592,
+     "cls": "solobt solobt8",
+     "title": "",
+     "text2": " "
     }
    ]
   },
