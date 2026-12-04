@@ -14,7 +14,7 @@ T.days.forEach(d=>{
   if(!d.skipCollage)slides.push({cls:'day'+(d.cls?' '+d.cls:''),ids:d.collage||[],
     html:`<header class="dayhead"><span class="label">${esc(d.label)}</span><h2>${esc(d.title)}</h2></header>
     <div class="daybody"><div class="collage n${col.length+(d.cextra||[]).length}">${col.map(id=>`<div class="cell"><img src="${P(id)}" alt=""></div>`).join('')}${(d.cextra||[]).map(x=>`<div class="cell"><img src="${x}${V}" alt=""></div>`).join('')}</div>
-    <div class="textcol"><div class="daytext${d.text?'':' empty'}">${d.text?d.text.split(/\n+/).map(t=>`<p>${esc(t)}</p>`).join(''):'<p>Здесь будет текст</p>'}</div></div></div>`});
+    <div class="textcol">${d.box?box(d.text,''):`<div class="daytext${d.text?'':' empty'}">${d.text?d.text.split(/\n+/).map(t=>`<p>${esc(t)}</p>`).join(''):'<p>Здесь будет текст</p>'}</div>`}</div></div>`});
   const groups=d.groups||[], grouped=new Set(groups.flatMap(g=>g.ids)), done=new Set();
   const collageSet=new Set(d.collage||[]);
   d.photos.forEach(p=>{

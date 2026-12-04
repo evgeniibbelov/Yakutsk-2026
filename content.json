@@ -138,7 +138,7 @@
   },
   "2026-08-05": {
    "title": "День 2",
-   "text": "",
+   "text": " ",
    "collage": [
     639
    ],
@@ -468,7 +468,8 @@
     "photos/airport_aerial.webp",
     "photos/airport_front.webp"
    ],
-   "cls": "dx"
+   "cls": "dx",
+   "box": true
   },
   "2026-08-06": {
    "title": "День 3",
