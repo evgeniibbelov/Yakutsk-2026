@@ -2192,10 +2192,14 @@
       592
      ],
      "anchor": 592,
-     "cls": "solor solor2",
+     "cls": "solor solor3",
      "title": "",
      "text2": " ",
      "extra": [
+      {
+       "src": "photos/map_center.webp",
+       "ar": 1.608
+      },
       {
        "src": "photos/map_yakutsk.webp",
        "ar": 0.606
@@ -2378,20 +2382,6 @@
        "ar": 1.494
       }
      ]
-    },
-    {
-     "ids": [],
-     "anchor": 592,
-     "after": 592,
-     "cls": "solor",
-     "title": "",
-     "extra": [
-      {
-       "src": "photos/map_center.webp",
-       "ar": 1.608
-      }
-     ],
-     "text2": " "
     }
    ]
   },
