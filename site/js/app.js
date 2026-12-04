@@ -20,7 +20,7 @@ T.days.forEach(d=>{
   d.photos.forEach(p=>{
     if(collageSet.has(p.id))return;
     const emit=g=>{
-      if(g.mosaic){slides.push({cls:'mosaic',ids:g.ids,html:`<div class="mdate">${esc(d.label)}</div><div class="mgrid">${g.ids.map(id=>`<img data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}" src="${P(id)}" alt="">`).join('')}</div>`});return;}
+      if(g.mosaic){slides.push({after:g.after,cls:'mosaic',ids:g.ids,html:`<div class="mdate">${esc(d.label)}</div><div class="mgrid"${g.rows?` data-rows="${g.rows.join(',')}"`:''}>${g.ids.map(id=>`<img data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}" src="${P(id)}" alt="">`).join('')}${(g.extra||[]).map(x=>`<img data-ar="${x.ar}" src="${x.src}${V}" alt="">`).join('')}</div>`});return;}
       slides.push({after:g.after,cls:'day group '+(g.layout||'')+(g.cls?' '+g.cls:''),ids:g.ids,html:`<header class="dayhead"><span class="label">${esc(d.label)}</span>${(g.title||(g.ids.includes(d.startId)?d.title:''))?`<h2>${esc(g.title||d.title)}</h2>`:''}</header>
       <div class="daybody"><div class="collage n${g.ids.length+(g.extra||[]).length} ${g.layout||''}">${g.ids.map(id=>`<div class="cell${(g.contain||[]).includes(id)?' contain':''}"${g.layout==='fit'?` data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}"`:''}><img src="${P(id)}" alt=""></div>`).join('')}${(g.extra||[]).map(x=>`<div class="cell" data-ar="${x.ar}"><img src="${x.src}${V}" alt=""></div>`).join('')}</div>
       <div class="textcol">
@@ -73,9 +73,10 @@ function fit18(){document.querySelectorAll('.split18 .daybody').forEach(db=>{
   set(lo-.2);});}
 addEventListener('resize',fit18);fit18();addEventListener('load',fit18);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit18);
 addEventListener('resize',fit);fit();addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-function boxes(ars,W,H,g){
+function boxes(ars,W,H,g,force){
   const n=ars.length;let best=null;
   const comps=[];(function rec(i,cur){if(i===n){comps.push(cur);return}for(let k=1;k<=n-i;k++)rec(i+k,cur.concat([k]))})(0,[]);
+  if(force){comps.length=0;comps.push(force)}
   [false,true].forEach(tr=>{
     const A=tr?ars.map(a=>1/a):ars, w=tr?H:W, h=tr?W:H;
     comps.forEach(rows=>{let i=0,sumH=0;const R=rows.map(k=>{const idx=[...Array(k).keys()].map(j=>i+j);i+=k;
@@ -88,7 +89,7 @@ function boxes(ars,W,H,g){
   return best.out;}
 function layoutMosaics(){document.querySelectorAll('.mgrid').forEach(el=>{
   const W=el.clientWidth,H=el.clientHeight,im=[...el.children],g=Math.max(6,W*.006);
-  const bx=boxes(im.map(i=>+i.dataset.ar),W,H,g);
+  const bx=boxes(im.map(i=>+i.dataset.ar),W,H,g,el.dataset.rows?el.dataset.rows.split(',').map(Number):null);
   im.forEach((i,k)=>Object.assign(i.style,{left:bx[k].x+'px',top:bx[k].y+'px',width:bx[k].w+'px',height:bx[k].h+'px'}));});}
 function layoutFit(){document.querySelectorAll('.collage.fit').forEach(el=>{
   const W=el.clientWidth,H=el.clientHeight,im=[...el.children],g=10;

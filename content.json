@@ -898,9 +898,34 @@
      "ids": [],
      "anchor": 199,
      "after": 190,
-     "cls": "textonly",
      "title": "",
-     "text2": " "
+     "mosaic": true,
+     "extra": [
+      {
+       "src": "photos/stolby_a.webp",
+       "ar": 1.3339
+      },
+      {
+       "src": "photos/stolby_b.webp",
+       "ar": 1.3391
+      },
+      {
+       "src": "photos/stolby_e.webp",
+       "ar": 1.3403
+      },
+      {
+       "src": "photos/stolby_d.webp",
+       "ar": 0.9604
+      },
+      {
+       "src": "photos/stolby_c.webp",
+       "ar": 2.1953
+      }
+     ],
+     "rows": [
+      3,
+      2
+     ]
     }
    ],
    "skipCollage": true,
