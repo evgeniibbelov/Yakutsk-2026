@@ -2550,10 +2550,6 @@
        "ar": 1.333
       },
       {
-       "src": "photos/t236.webp",
-       "ar": 1.333
-      },
-      {
        "src": "photos/t240.webp",
        "ar": 0.75
       },
@@ -2728,14 +2724,6 @@
       {
        "src": "photos/t619.webp",
        "ar": 0.75
-      },
-      {
-       "src": "photos/t638.webp",
-       "ar": 0.75
-      },
-      {
-       "src": "photos/t639.webp",
-       "ar": 0.75
       }
      ],
      "rows": [
@@ -2743,10 +2731,52 @@
       12,
       12,
       12,
-      12,
-      12,
-      12
+      11,
+      11,
+      11
      ]
+    },
+    {
+     "ids": [],
+     "anchor": 637,
+     "after": 637,
+     "cls": "solofull sfit",
+     "title": "",
+     "extra": [
+      {
+       "src": "photos/639.webp",
+       "ar": 0.75
+      }
+     ],
+     "label": "11 августа"
+    },
+    {
+     "ids": [],
+     "anchor": 637,
+     "after": 637,
+     "cls": "solofull sfit",
+     "title": "",
+     "extra": [
+      {
+       "src": "photos/638.webp",
+       "ar": 1.333
+      }
+     ],
+     "label": "10 августа"
+    },
+    {
+     "ids": [],
+     "anchor": 637,
+     "after": 637,
+     "cls": "solofull sfit",
+     "title": "",
+     "extra": [
+      {
+       "src": "photos/236.webp",
+       "ar": 1.333
+      }
+     ],
+     "label": "7 августа"
     }
    ]
   }
@@ -2953,6 +2983,7 @@
   "305": 90,
   "395": 90,
   "514": 90,
-  "555": 90
+  "555": 90,
+  "638": 270
  }
 }
