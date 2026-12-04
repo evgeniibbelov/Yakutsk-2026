@@ -49,9 +49,9 @@ function fit(){document.querySelectorAll('.textcol,.belowrow,.mtext').forEach(tc
   if(tc.closest('.mixbt2')){const ib=[...tc.querySelectorAll('.infobox')];ib.forEach((b,i)=>b.style.flex=(i?'9':'11')+' 1 0');
     let lo=8,hi=34;for(let i=0;i<10;i++){const m=(lo+hi)/2;ib.forEach(b=>b.style.setProperty('--f',m+'px'));ib.every(b=>b.scrollHeight<=b.clientHeight+1&&b.scrollWidth<=b.clientWidth+1)?lo=m:hi=m}
     ib.forEach(b=>b.style.setProperty('--f',(lo-.2)+'px'));return}
-  if(tc.closest('.row4,.top20,.fit2,.pp2,.pp3,.big2,.horse4,.grid22,.duobox,.big3b,.pbox2,.duo43,.pbox3,.pp2v,.pp5,.row3,.solo43,.p4box,.p3x,.lsl3t,.solobt,.mixbt,.pt2,.pp2f,.pt3m,.pp3r,.p4q,.r4m,.l2b,.m1,.g4b,.g5f')){const _ib=[...tc.querySelectorAll('.infobox')];
+  if(tc.closest('.row4,.top20,.fit2,.pp2,.pp3,.big2,.horse4,.grid22,.duobox,.big3b,.pbox2,.duo43,.pbox3,.pp2v,.pp5,.row3,.solo43,.p4box,.p3x,.lsl3t,.solobt,.mixbt,.pt2,.pp2f,.pt3m,.pp3r,.p4q,.r4m,.l2b,.m1,.g4b,.g5f,.g5i')){const _ib=[...tc.querySelectorAll('.infobox')];
     const fitOne=ib=>{let lo=8,hi=34;for(let i=0;i<10;i++){const m=(lo+hi)/2;ib.style.setProperty('--f',m+'px');(ib.scrollHeight<=ib.clientHeight+1&&ib.scrollWidth<=ib.clientWidth+1)?lo=m:hi=m}ib.style.setProperty('--f',(lo-.2)+'px');return lo};
-    if(tc.closest('.top20,.fit2,.pp2,.row4,.horse4,.grid22,.pbox2,.duo43,.pbox3,.pp2v,.pp5,.row3,.solo43,.p4box,.p3x,.lsl3t,.solobt,.mixbt,.pt2,.pp2f,.pt3m,.pp3r,.p4q,.r4m,.l2b,.m1,.g4b,.g5f')){
+    if(tc.closest('.top20,.fit2,.pp2,.row4,.horse4,.grid22,.pbox2,.duo43,.pbox3,.pp2v,.pp5,.row3,.solo43,.p4box,.p3x,.lsl3t,.solobt,.mixbt,.pt2,.pp2f,.pt3m,.pp3r,.p4q,.r4m,.l2b,.m1,.g4b,.g5f,.g5i')){
       const em=_ib.map(ib=>ib.classList.contains('empty')),nE=em.filter(Boolean).length,mixed=nE>0&&nE<_ib.length-0&&_ib.length-nE>=2;
       const w=_ib.map((ib,i)=>em[i]?(mixed?380:1000):Math.max(200,ib.textContent.length));
       for(let k=0;k<((nE>0&&!mixed)?0:8);k++){_ib.forEach((ib,i)=>ib.style.flex=w[i]+' 1 0');const idx=_ib.map((_,i)=>i).filter(i=>!em[i]),f=idx.map(i=>fitOne(_ib[i])),mean=f.reduce((a,b)=>a+b)/f.length;idx.forEach((i,j)=>w[i]*=Math.pow(mean/f[j],1.2))}
