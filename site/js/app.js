@@ -28,6 +28,7 @@ T.days.forEach(d=>{
       ${g.text2!==undefined?box(g.text2,g.ph||'Здесь будет текст про музей'):''}
       ${g.text3!==undefined?box(g.text3,'Здесь будет текст'):''}
       ${g.text4!==undefined?box(g.text4,'Здесь будет текст'):''}
+      ${g.text5!==undefined?box(g.text5,'Здесь будет текст'):''}
       </div>${g.belowRow?`<div class="belowrow">${g.belowRow.map(t=>box(t,'')).join('')}</div>`:''}${g.below!==undefined?box(g.below,'Здесь будет текст').replace('class="infobox','class="infobox below'):''}</div>`});
     };
     groups.filter(g=>!done.has(g)&&(g.anchor??g.ids[0])===p.id).forEach(g=>{done.add(g);emit(g)});
