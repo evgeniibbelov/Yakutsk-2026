@@ -1641,9 +1641,15 @@
       410
      ],
      "anchor": 409,
-     "cls": "pp2f",
+     "cls": "pp3r",
      "title": "",
-     "text2": " "
+     "text2": " ",
+     "extra": [
+      {
+       "src": "photos/sign_merzlota.webp",
+       "ar": 1.333
+      }
+     ]
     }
    ]
   },
