@@ -1207,13 +1207,17 @@
      "ids": [],
      "anchor": 265,
      "after": 265,
-     "cls": "mapr mapr4",
+     "cls": "mapr mapr4 mapr5",
      "layout": "row2",
      "title": "",
      "extra": [
       {
        "src": "photos/map_elanka.webp",
        "ar": 1.4314
+      },
+      {
+       "src": "photos/map_dist.webp",
+       "ar": 1.6306
       }
      ],
      "text2": " "
