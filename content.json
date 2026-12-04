@@ -1617,7 +1617,28 @@
    "title": "День 6",
    "text": "",
    "skipCollage": true,
-   "startId": 408
+   "startId": 408,
+   "groups": [
+    {
+     "ids": [
+      408
+     ],
+     "anchor": 408,
+     "cls": "pt2",
+     "title": "",
+     "text2": " "
+    },
+    {
+     "ids": [
+      409,
+      410
+     ],
+     "anchor": 409,
+     "cls": "pp2f",
+     "title": "",
+     "text2": " "
+    }
+   ]
   },
   "2026-08-10": {
    "title": "День 7",
