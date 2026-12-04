@@ -883,7 +883,7 @@
      "ids": [],
      "anchor": 202,
      "after": 190,
-     "cls": "mapr",
+     "cls": "mapr mapr5 mapr6",
      "title": "",
      "text2": " ",
      "layout": "row2",
@@ -891,6 +891,10 @@
       {
        "src": "photos/map_stolby.webp",
        "ar": 1.3166
+      },
+      {
+       "src": "photos/map_batamai.webp",
+       "ar": 1.5884
       }
      ]
     },
