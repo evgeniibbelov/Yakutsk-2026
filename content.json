@@ -139,7 +139,9 @@
   "2026-08-05": {
    "title": "День 2",
    "text": "",
-   "collage": [],
+   "collage": [
+    639
+   ],
    "groups": [
     {
      "ids": [
@@ -461,7 +463,12 @@
       }
      ]
     }
-   ]
+   ],
+   "cextra": [
+    "photos/airport_aerial.webp",
+    "photos/airport_front.webp"
+   ],
+   "cls": "dx"
   },
   "2026-08-06": {
    "title": "День 3",
@@ -2739,29 +2746,7 @@
     {
      "ids": [],
      "anchor": 637,
-     "after": 637,
-     "cls": "solofull a3",
-     "title": "",
-     "extra": [
-      {
-       "src": "photos/639.webp",
-       "ar": 0.75
-      },
-      {
-       "src": "photos/airport_aerial.webp",
-       "ar": 1.5
-      },
-      {
-       "src": "photos/airport_front.webp",
-       "ar": 2.079
-      }
-     ],
-     "label": "11 августа"
-    },
-    {
-     "ids": [],
-     "anchor": 637,
-     "after": 637,
+     "after": 30,
      "cls": "solofull sfit",
      "title": "",
      "extra": [
@@ -2770,7 +2755,7 @@
        "ar": 1.333
       }
      ],
-     "label": "10 августа"
+     "label": "4 августа"
     }
    ]
   }

@@ -11,9 +11,9 @@ if(T.intro){const I=T.intro;slides.push({cls:'day group fit intro',ids:[],html:`
   <div class="textcol">${box(I.text,'')}</div></div>`});}
 T.days.forEach(d=>{
   const col=d.collage||d.photos.slice(0,3).map(p=>p.id), n=d.collage?col.length:0;
-  if(!d.skipCollage)slides.push({cls:'day',ids:d.collage||[],
+  if(!d.skipCollage)slides.push({cls:'day'+(d.cls?' '+d.cls:''),ids:d.collage||[],
     html:`<header class="dayhead"><span class="label">${esc(d.label)}</span><h2>${esc(d.title)}</h2></header>
-    <div class="daybody"><div class="collage n${col.length}">${col.map(id=>`<div class="cell"><img src="${P(id)}" alt=""></div>`).join('')}</div>
+    <div class="daybody"><div class="collage n${col.length+(d.cextra||[]).length}">${col.map(id=>`<div class="cell"><img src="${P(id)}" alt=""></div>`).join('')}${(d.cextra||[]).map(x=>`<div class="cell"><img src="${x}${V}" alt=""></div>`).join('')}</div>
     <div class="textcol"><div class="daytext${d.text?'':' empty'}">${d.text?d.text.split(/\n+/).map(t=>`<p>${esc(t)}</p>`).join(''):'<p>Здесь будет текст</p>'}</div></div></div>`});
   const groups=d.groups||[], grouped=new Set(groups.flatMap(g=>g.ids)), done=new Set();
   const collageSet=new Set(d.collage||[]);
