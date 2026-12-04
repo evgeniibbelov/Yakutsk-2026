@@ -2232,6 +2232,16 @@
      "anchor": 600,
      "cls": "solofull sofull193",
      "title": ""
+    },
+    {
+     "ids": [
+      603,
+      605,
+      606
+     ],
+     "anchor": 603,
+     "cls": "g3e",
+     "title": ""
     }
    ]
   },
