@@ -2031,7 +2031,20 @@
    "title": "День 7",
    "text": "",
    "skipCollage": true,
-   "startId": 538
+   "startId": 538,
+   "groups": [
+    {
+     "ids": [
+      540,
+      538,
+      539
+     ],
+     "anchor": 538,
+     "cls": "g3c",
+     "title": "",
+     "text2": " "
+    }
+   ]
   },
   "2026-08-11": {
    "title": "День 8",
