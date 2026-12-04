@@ -890,15 +890,19 @@
        "ar": 1.3166
       },
       {
-       "src": "photos/map_batamai.webp",
-       "ar": 1.5884
-      },
-      {
        "src": "photos/map_viewpoint.webp",
        "ar": 1.3098
+      },
+      {
+       "src": "photos/map_batamai.webp",
+       "ar": 1.5884
       }
      ],
-     "mosaic": true
+     "mosaic": true,
+     "rows": [
+      1,
+      2
+     ]
     },
     {
      "ids": [],
