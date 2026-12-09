@@ -6,7 +6,7 @@ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[
 const slides=[]; // {html, cls, bg}
 slides.push({cls:'cover',bg:P(T.cover),html:`<div class="center"><h1>${esc(T.title)}</h1><div class="sub">${esc(T.subtitle)}</div></div>`});
 const box=(t,ph)=>`<aside class="infobox${t?'':' empty'}">${t?t.split(/\n/).map(l=>l.trim()?`<p>${esc(l).replace(/^([^.]{3,45}\(\d{4}\)\.)/,'<b>$1</b>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`:'<hr>').join(''):`<p>${ph}</p>`}</aside>`;
-if(T.intro){const I=T.intro;slides.push({cls:'day group fit intro',ids:[],html:`<header class="dayhead"><span class="label">${esc(I.label||'')}</span></header>
+if(T.intro){const I=T.intro;slides.push({cls:'day group fit intro ibgrow',ids:[],html:`<header class="dayhead"><span class="label">${esc(I.label||'')}</span></header>
   <div class="daybody"><div class="collage n1 fit"><div class="cell" data-ar="${I.ar||1.5}"><img src="${I.photo}${V}" alt=""></div></div>
   <div class="textcol">${box(I.text,'')}</div></div>`});}
 T.days.forEach(d=>{
@@ -65,7 +65,9 @@ function fit(){document.querySelectorAll('.textcol,.belowrow,.mtext').forEach(tc
   const ok=f=>{tc.style.setProperty('--f',f+'px');const dt=tc.querySelector('.daytext');
     return ibs.every(ib=>ib.scrollHeight<=ib.clientHeight+1&&ib.scrollWidth<=ib.clientWidth+1)&&(!dt||dt.scrollHeight<=dt.clientHeight+1)&&tc.scrollHeight<=tc.clientHeight+1};
   let lo=8,hi=tc.closest(".textonly")?30:(ibs.length?17:20);for(let i=0;i<9;i++){const m=(lo+hi)/2;ok(m)?lo=m:hi=m}
-  tc.style.setProperty('--f',(lo-.4)+'px');});}
+  tc.style.setProperty('--f',(lo-.4)+'px');
+  if(tc.closest('.ibgrow')){const fits=()=>ibs.every(ib=>ib.scrollHeight<=ib.clientHeight+1&&ib.scrollWidth<=ib.clientWidth+1);let k=1;tc.style.setProperty('--ib',1);
+    while(k<1.4){tc.style.setProperty('--ib',k+.02);if(!fits())break;k+=.02}tc.style.setProperty('--ib',k)}});}
 function fit18(){document.querySelectorAll('.split18 .daybody').forEach(db=>{
   const ibs=[...db.querySelectorAll('.infobox')],bl=db.querySelector('.infobox.below');
   if(matchMedia('(max-aspect-ratio:1/1)').matches||!bl){ibs.forEach(i=>i.style.removeProperty('--f'));return}
