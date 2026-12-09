@@ -976,3 +976,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.solobtc .daybody{grid-template-rows:minmax(0,1fr) 11vh}.slide.solobtc .cell img{object-position:center 25%}.slide.solobtc .infobox:nth-child(1){flex:0 0 40%!important}}
 @media (min-aspect-ratio:1/1){.slide.solobtc .dayhead{display:none}.slide.solobtc .daybody{top:1vh;bottom:6.5vh;grid-template-rows:minmax(0,1fr) 4.5vh;gap:.6vh}.slide.solobtc .cell img{object-position:center 54%}.slide.solobtc .infobox{padding:.2vh .7vw}.slide.solobtc .infobox p{font-size:calc(var(--f)*.9)}}
 @media (min-aspect-ratio:1/1){.slide.solobtc .infobox:nth-child(1){flex:1 1 0!important}}
+@media (min-aspect-ratio:1/1){.slide.pl2 .cell:nth-child(2){aspect-ratio:1.5}.slide.pl2 .cell:nth-child(2) img{object-position:center bottom}}
