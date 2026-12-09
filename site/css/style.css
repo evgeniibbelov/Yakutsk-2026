@@ -967,3 +967,5 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.solofull.sfx .daybody{grid-template-columns:minmax(0,1fr) calc(82.5vh*4/3);grid-template-rows:minmax(0,1fr);gap:1vw}.solofull.sfx .cell{grid-column:2;grid-row:1}.solofull.sfx .textcol{display:flex;grid-column:1;grid-row:1}.solofull.sfx .infobox{flex:1 1 0;min-height:0;width:auto}}
 @media (min-aspect-ratio:1/1){.solofull.sfx .textcol{flex-direction:column}}
 @media (min-aspect-ratio:1/1){.solofull.sfx .daybody{grid-template-columns:minmax(0,1fr) calc(82.5vh*4/3*.9)}.solofull.sfx .cell img{object-fit:cover}}
+
+@media (min-aspect-ratio:1/1){.slide.maps2w .textcol{grid-column:1/3;grid-row:2}}
