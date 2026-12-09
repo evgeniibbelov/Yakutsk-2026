@@ -21,7 +21,7 @@ T.days.forEach(d=>{
     if(collageSet.has(p.id))return;
     const emit=g=>{
       if(g.mosaic){slides.push({after:g.after,cls:'mosaic'+(g.mtext!==undefined?' mt':''),ids:g.ids,html:`<div class="mdate">${esc(g.label||d.label)}</div><div class="mgrid"${g.rows?` data-rows="${g.rows.join(',')}"`:''}>${g.ids.map(id=>`<img data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}" src="${P(id)}" alt="">`).join('')}${(g.extra||[]).map(x=>`<img data-ar="${x.ar}" src="${x.src}${V}" alt="">`).join('')}</div>${g.mtext!==undefined?`<div class="mtext">${box(g.mtext,'')}</div>`:''}`});return;}
-      slides.push({after:g.after,cls:'day group '+(g.layout||'')+(g.cls?' '+g.cls:''),ids:g.ids,html:`<header class="dayhead"><span class="label">${esc(g.label||d.label)}</span>${(g.title||(g.ids.includes(d.startId)?d.title:''))?`<h2>${esc(g.title||d.title)}</h2>`:''}</header>
+      slides.push({front:g.front,after:g.after,cls:'day group '+(g.layout||'')+(g.cls?' '+g.cls:''),ids:g.ids,html:`<header class="dayhead"><span class="label">${esc(g.label||d.label)}</span>${(g.title||(g.ids.includes(d.startId)?d.title:''))?`<h2>${esc(g.title||d.title)}</h2>`:''}</header>
       <div class="daybody"><div class="collage n${g.ids.length+(g.extra||[]).length} ${g.layout||''}">${g.ids.map(id=>`<div class="cell${(g.contain||[]).includes(id)?' contain':''}"${g.layout==='fit'?` data-ar="${(d.photos.find(p=>p.id===id)||{}).ar||1.333}"`:''}><img src="${P(id)}" alt=""></div>`).join('')}${(g.extra||[]).map(x=>`<div class="cell" data-ar="${x.ar}"><img src="${x.src}${V}" alt=""></div>`).join('')}</div>
       <div class="textcol">
       ${(g.text||g.text2===undefined)?`<div class="daytext${g.text?'':' empty'}">${g.text?g.text.split(/\n+/).map(t=>`<p>${esc(t)}</p>`).join(''):'<p>Здесь будет текст</p>'}</div>`:''}
@@ -37,6 +37,7 @@ T.days.forEach(d=>{
     html:`<img class="main" src="${P(p.id)}" loading="lazy" alt="">${p.caption?`<div class="caption">${esc(p.caption)}</div>`:''}<header class="dayhead"><span class="label">${esc(d.label)}</span>${p.id===d.startId?`<h2>${esc(d.title)}</h2>`:''}</header>`});
   });
 });
+slides.filter(s=>s.front).forEach(s=>{slides.splice(slides.indexOf(s),1);slides.splice(1,0,s)});
 slides.filter(s=>s.after!==undefined).forEach(s=>{const i=slides.indexOf(s);slides.splice(i,1);
   const j=slides.findIndex(t=>t!==s&&(t.ids&&t.ids.includes(s.after))||t.id===s.after);slides.splice(j<0?i:j+1,0,s)});
 slides.forEach((s,i)=>{

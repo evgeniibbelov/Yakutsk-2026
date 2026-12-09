@@ -973,3 +973,4 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Helvetic
 @media (min-aspect-ratio:1/1){.slide.maps2w .daybody{grid-template-rows:51vh minmax(0,1fr)}.slide.maps2w .cell:nth-child(1) img{object-position:72% 75%}}
 @media (min-aspect-ratio:1/1){.slide.maps2w .textcol .infobox:nth-child(1){flex:57 1 0}.slide.maps2w .textcol .infobox:nth-child(2){flex:43 1 0}}
 @media (min-aspect-ratio:1/1){.slide.mapst .cell img{object-fit:contain;object-position:center}.slide.mapst .daybody{grid-template-rows:minmax(0,1fr) 19vh}.slide.mapst .infobox:nth-child(1){flex:1 1 0!important}}
+@media (min-aspect-ratio:1/1){.slide.solobtc .daybody{grid-template-rows:minmax(0,1fr) 11vh}.slide.solobtc .cell img{object-position:center 25%}.slide.solobtc .infobox:nth-child(1){flex:0 0 40%!important}}

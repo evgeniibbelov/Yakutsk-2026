@@ -958,6 +958,17 @@
       3,
       2
      ]
+    },
+    {
+     "ids": [
+      180
+     ],
+     "anchor": 180,
+     "cls": "solobt solobtc",
+     "title": "",
+     "text2": "",
+     "front": true,
+     "ph": "Здесь будет текст"
     }
    ],
    "skipCollage": true,
